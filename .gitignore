@@ -1,0 +1,8 @@
+node_modules
+dist
+.output
+.tanstack
+src/generated
+src/routeTree.gen.ts
+public/sitemap.xml
+public/llms.txt
