@@ -28,7 +28,8 @@ Berichten en bedrijfsgegevens gebruiken we om te reageren en afspraken uit te vo
 
 - **Camper- en caravanbedrijven.** Maximaal drie per aanvraag. Zij mogen de gegevens alleen gebruiken voor deze mogelijke aankoop en zijn zelf verantwoordelijk voor hun gebruik ervan. U kunt bij ons opvragen welke bedrijven het zijn.
 - **FormSubmit.** Deze dienst zet het formulier om in een e-mail aan ons.
-- **Cloudflare.** Voor het tonen en beveiligen van de site en het doorsturen van e-mail.
+- **Netlify.** Voor het tonen en beveiligen van de site.
+- **Mijndomein.** Voor het domein en de e-mail.
 - **Google.** Voor onze mailbox.
 
 Deze diensten kunnen gegevens buiten de Europese Unie verwerken. We verkopen uw gegevens niet aan adverteerders.

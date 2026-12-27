@@ -22,12 +22,12 @@ Statische leadsite, gebouwd met TanStack Start, React en Tailwind. Er is geen se
 
 Zet `public/fotos/<naam>.webp` (1280 breed) en `<naam>-klein.webp` (640 breed) neer en vul bij de pagina `foto: <naam>` in. De foto vervangt dan de tekening.
 
-## Online zetten op Cloudflare Pages
+## Online zetten op Netlify
 
-1. Cloudflare, Workers en Pages, Pages, koppel de GitHub-repository `camperverkoop`.
-2. Build command `npm run build`, output directory `dist/client`. Node 22 staat in `.nvmrc`.
-3. Voeg het domein camperverkoop.nl toe aan Cloudflare en zet bij Mijndomein de nameservers om.
-4. Zet Email Routing aan en stuur info@camperverkoop.nl door naar de eigen mailbox.
-5. Koppel camperverkoop.nl en www.camperverkoop.nl aan het Pages-project. Stuur www met een Redirect Rule door naar camperverkoop.nl.
-6. Doe één testaanvraag. FormSubmit mailt dan een activatielink. Pas na het aanklikken komen aanvragen binnen. Vul daarna de code van FormSubmit in bij `FORM_DOEL` in `src/lib/site.ts`.
-7. Voeg de site toe aan Google Search Console en dien `sitemap.xml` in.
+1. Netlify, Add new site, Import an existing project, kies de GitHub-repository `camperverkoop`. De instellingen staan al in `netlify.toml`.
+2. Voeg bij Domain management camperverkoop.nl toe en maak dat het hoofddomein. Netlify toont welke DNS-regels nodig zijn. Zet die bij Mijndomein. De nameservers blijven bij Mijndomein.
+3. Zorg dat info@camperverkoop.nl mail ontvangt of doorstuurt, via Mijndomein.
+4. Doe een testaanvraag. FormSubmit mailt dan een activatielink. Pas na het aanklikken komen aanvragen binnen. Vul daarna de code van FormSubmit in bij `FORM_DOEL` in `src/lib/site.ts`.
+5. Voeg de site toe aan Google Search Console en dien `sitemap.xml` in.
+
+Elke publicatie kost Netlify-credits. Bundel wijzigingen dus zo veel mogelijk.

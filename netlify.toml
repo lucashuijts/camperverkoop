@@ -1,0 +1,7 @@
+# Instellingen voor Netlify. Cache en doorverwijzingen staan in public/_headers en public/_redirects.
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22"
