@@ -1,14 +1,14 @@
 ---
 titel: Contact
 googletitel: Contact | Camperverkoop.nl
-omschrijving: Vraag over uw aanvraag of over Camperverkoop.nl? Stuur een bericht of mail naar info@camperverkoop.nl.
+omschrijving: Vraag over uw aanvraag of over Camperverkoop.nl? Stuur een bericht of mail naar {{EMAIL}}.
 intro: Heeft u een vraag of wilt u een aanvraag wijzigen of intrekken? Stuur een bericht, dan reageren we zo snel mogelijk.
 groep: info
 formulier: contact
 ---
 ## Direct mailen
 
-Mail naar [info@camperverkoop.nl](mailto:info@camperverkoop.nl). Gaat het om een aanvraag die u al heeft gedaan, zet dan uw naam en het kenteken erbij.
+Mail naar [{{EMAIL}}](mailto:{{EMAIL}}). Gaat het om een aanvraag die u al heeft gedaan, zet dan uw naam en het kenteken erbij.
 
 ## Camper of caravan aanmelden?
 

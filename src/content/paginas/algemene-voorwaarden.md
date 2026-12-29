@@ -43,7 +43,7 @@ De dienst is gratis voor de verkoper. Wij ontvangen een vergoeding van bedrijven
 
 ## 7. Klachten
 
-Heeft u een klacht over ons of over een bedrijf dat via ons contact opnam? Mail naar [info@camperverkoop.nl](mailto:info@camperverkoop.nl). We reageren binnen veertien dagen.
+Heeft u een klacht over ons of over een bedrijf dat via ons contact opnam? Mail naar [{{EMAIL}}](mailto:{{EMAIL}}). We reageren binnen veertien dagen.
 
 ## 8. Recht
 

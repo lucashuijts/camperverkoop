@@ -10,7 +10,7 @@ Laatst aangepast op 27 december 2026.
 
 ## Wie is verantwoordelijk?
 
-Wilgenhuys B.V., Amstelveenseweg 108-3, 1075 XJ Amsterdam, KVK 96829931. Vragen over privacy mailt u naar [info@camperverkoop.nl](mailto:info@camperverkoop.nl).
+Wilgenhuys B.V., Amstelveenseweg 108-3, 1075 XJ Amsterdam, KVK 96829931. Vragen over privacy mailt u naar [{{EMAIL}}](mailto:{{EMAIL}}).
 
 ## Welke gegevens gebruiken we?
 

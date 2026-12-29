@@ -5,6 +5,8 @@ import { marked } from "marked";
 
 const SITE = "https://camperverkoop.nl";
 const root = new URL("../", import.meta.url);
+// Het mailadres staat op één plek, in src/lib/site.ts. In de teksten staat {{EMAIL}}.
+const EMAIL = readFileSync(new URL("src/lib/site.ts", root), "utf8").match(/EMAIL = "([^"]+)"/)[1];
 const uit = new URL("src/generated/", root);
 rmSync(uit, { recursive: true, force: true });
 
@@ -14,7 +16,7 @@ function lees(map, verplicht) {
   const lijst = [];
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
     const slug = f.slice(0, -3);
-    const m = readFileSync(new URL(f, dir), "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+    const m = readFileSync(new URL(f, dir), "utf8").replaceAll("{{EMAIL}}", EMAIL).match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
     if (!m) throw new Error(`${map}/${f} mist de kop tussen ---`);
     const meta = {};
     for (const regel of m[1].split(/\r?\n/)) {
