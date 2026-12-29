@@ -22,12 +22,12 @@ export function Kop({ pad }: { pad: string }) {
     <header className="relative z-20 bg-white">
       <div className="kader flex h-16 items-center justify-between gap-4">
         <Logo />
-        <nav aria-label="Hoofdmenu" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Hoofdmenu" className="hidden items-center gap-6 whitespace-nowrap xl:flex">
           {MENU.map(([naar, naam]) => <a key={naar} href={naar} aria-current={pad === naar ? "page" : undefined} className="border-b-3 border-transparent pt-1 font-semibold text-blauw hover:border-lijn aria-[current=page]:border-geel">{naam}</a>)}
         </nav>
-        <button type="button" className="min-h-11 rounded-md border-2 border-blauw px-4 font-kop font-bold text-blauw lg:hidden" aria-expanded={open} aria-controls="mobielmenu" onClick={() => setOpen(!open)}>{open ? "Sluiten" : "Menu"}</button>
+        <button type="button" className="min-h-11 rounded-md border-2 border-blauw px-4 font-kop font-bold text-blauw xl:hidden" aria-expanded={open} aria-controls="mobielmenu" onClick={() => setOpen(!open)}>{open ? "Sluiten" : "Menu"}</button>
       </div>
-      <nav id="mobielmenu" aria-label="Menu" className={`${open ? "" : "hidden"} absolute inset-x-0 top-16 border-b-4 border-geel bg-white shadow-lg lg:hidden`}>
+      <nav id="mobielmenu" aria-label="Menu" className={`${open ? "" : "hidden"} absolute inset-x-0 top-16 border-b-4 border-geel bg-white shadow-lg xl:hidden`}>
         <ul className="kader pb-4">{[...MENU, ["/contact", "Contact"] as [string, string]].map(([naar, naam]) => <li key={naar} className="border-t border-lijn"><a href={naar} className="block py-3 text-lg font-semibold text-blauw">{naam}</a></li>)}</ul>
       </nav>
       <div className="strepen" aria-hidden />
