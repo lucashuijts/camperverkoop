@@ -51,6 +51,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
   const [fotos, setFotos] = useState<File[]>([]);
   const [fout, setFout] = useState<Fouten>({});
   const [rdw, setRdw] = useState("");
+  const [fotovraag, setFotovraag] = useState(false);
   const [bezig, setBezig] = useState(false);
   const [mislukt, setMislukt] = useState(false);
   const valstrik = useRef<HTMLInputElement>(null);
@@ -123,6 +124,8 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
     if (bezig) return;
     const f = controleer(stap);
     if (Object.keys(f).length) { naarFout(f); return; }
+    // Eén keer vragen om foto's. Wie ze niet heeft, kan daarna gewoon door.
+    if (stap === 1 && !fotos.length && !fotovraag) { setFotovraag(true); requestAnimationFrame(() => form.current?.querySelector<HTMLElement>("#a-fotos")?.focus()); return; }
     if (stap < 2) { ga(stap + 1); return; }
     setBezig(true); setMislukt(false);
     try {
@@ -215,18 +218,20 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
               <textarea id="a-opmerking" rows={6} className="veld" value={v.opmerking} onChange={(e) => zet("opmerking", e.target.value)} placeholder={`Vermeld hier bijzondere opties en extra's, zoals ${caravan ? "een mover, luifel, voortent of airco" : "zonnepanelen, luifel, airco, trekhaak of fietsendrager"}. Noem ook onderhoud, slaapplaatsen en schade.`} />
             </Rij>
             <div>
-              <span className="mb-1 block font-semibold text-blauw">Foto's <span className="font-normal text-zacht">(mag u overslaan)</span></span>
+              <span className="mb-1 block font-semibold text-blauw">Foto's</span>
+              <p className="mb-2 text-base text-zacht">Belangrijk voor een goed bod. Maak foto's van de voorkant, achterkant, binnenkant en eventuele schade.</p>
               {fotos.length > 0 && <ul className="mb-2 space-y-1">{fotos.map((f, i) => (
                 <li key={f.name + i} className="flex items-center gap-2 rounded bg-nevel px-3 py-1 text-base"><span className="min-w-0 flex-1 truncate">{f.name}</span>
                   <button type="button" className="min-h-11 px-2 font-semibold underline" onClick={() => { setFotos((p) => p.filter((_, j) => j !== i)); wis("fotos"); }} aria-label={`${f.name} verwijderen`}>Verwijder</button></li>
               ))}</ul>}
-              <label className="flex min-h-12 cursor-pointer items-center justify-center rounded-md border-2 border-dashed border-lijn px-3 text-center font-semibold text-blauw hover:border-blauw has-focus-visible:border-blauw">
-                {fotos.length ? "Nog een foto toevoegen" : "Foto's kiezen, maximaal 8"}
+              <label className="flex min-h-12 cursor-pointer items-center justify-center rounded-md border-2 border-dashed border-blauw bg-lucht px-3 py-3 text-center font-bold text-blauw hover:bg-nevel has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-blauw-licht">
+                {fotos.length ? "Nog een foto toevoegen" : "Voeg foto's toe, maximaal 8"}
                 <input id="a-fotos" type="file" accept="image/*" multiple className="sr-only" onChange={async (e) => {
                   const nieuw = await Promise.all(Array.from(e.target.files ?? []).slice(0, 8).map(verklein));
                   setFotos((p) => [...p, ...nieuw].slice(0, 8)); wis("fotos");
                 }} onClick={(e) => { e.currentTarget.value = ""; }} />
               </label>
+              {fotovraag && !fotos.length && <p role="alert" className="mt-2 rounded border-l-4 border-geel bg-nevel px-4 py-3 text-base">U heeft nog geen foto's toegevoegd. Met foto's kan een bedrijf uw {caravan ? "caravan" : "camper"} veel beter beoordelen. Heeft u ze nu niet bij de hand, dan kunt u ook zonder verder.</p>}
               {fout.fotos && <p role="alert" className="mt-1 text-base font-semibold text-fout">{fout.fotos}</p>}
             </div>
           </div>
@@ -255,7 +260,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
 
           <div className="mt-5 flex gap-2">
             {stap > 0 && <button type="button" onClick={() => ga(stap - 1)} className="min-h-12 rounded-md border-2 border-blauw px-4 font-kop font-bold text-blauw hover:bg-nevel">Terug</button>}
-            <button type="submit" disabled={bezig} className="knop flex-1 text-lg">{stap === 0 ? "Verder met aanmelden" : stap === 1 ? "Verder" : bezig ? "Bezig met versturen" : "Aanvraag versturen"}</button>
+            <button type="submit" disabled={bezig} className="knop flex-1 text-lg">{stap === 0 ? "Verder met aanmelden" : stap === 1 ? (fotovraag && !fotos.length ? "Verder zonder foto's" : "Verder") : bezig ? "Bezig met versturen" : "Aanvraag versturen"}</button>
           </div>
           {mislukt && <p role="alert" className="mt-3 font-semibold text-fout">Versturen is niet gelukt. Uw gegevens staan er nog. Probeer het over een paar minuten nog een keer.</p>}
           <p className="mt-3 text-center text-base text-zacht">{stap === 0 ? "Gratis, en alleen erkende bedrijven" : "Gratis en zonder verplichting"}</p>
