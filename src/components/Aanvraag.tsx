@@ -97,7 +97,7 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
       if (!/^\S+@\S+\.\S{2,}$/.test(v.email.trim())) f.email = "Vul een geldig e-mailadres in";
       if (v.plaats.trim().length < 2) f.plaats = "Vul de plaats in";
       if (!v.provincie) f.provincie = "Kies de provincie";
-      if (!delen) f.delen = "Zonder uw toestemming mogen we de aanvraag niet doorsturen";
+      if (!delen) f.delen = "Ga akkoord met de voorwaarden en privacyverklaring om te versturen";
     }
     return f;
   }
@@ -147,7 +147,7 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
     ["Soort", v.soort], ["Kenteken", metStreepjes(v.kenteken) || "niet ingevuld"], ["Merk en model", v.merk], ["Bouwjaar", v.bouwjaar],
     ["Groep", oud ? "Voor 2012" : "Vanaf 2012"], ["Kilometerstand", caravan ? "n.v.t." : v.km || "niet ingevuld"], ["Staat", v.staat],
     ["Richtprijs", v.prijs || "niet ingevuld"], ["Opmerking", v.opmerking || "geen"], ["Naam", v.naam], ["Telefoon", v.telefoon], ["email", v.email],
-    ["Plaats", v.plaats], ["Provincie", v.provincie], ["Toestemming delen met maximaal drie bedrijven", delen ? "Ja" : "Nee"],
+    ["Plaats", v.plaats], ["Provincie", v.provincie], ["Akkoord met voorwaarden en privacyverklaring", delen ? "Ja" : "Nee"],
   ];
 
   return (
@@ -249,9 +249,9 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
               </Rij>
             </div>
             <div>
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3 py-1">
                 <input id="a-delen" type="checkbox" checked={delen} onChange={(e) => { setDelen(e.target.checked); wis("delen"); }} className="mt-1 size-5 shrink-0 accent-blauw" aria-invalid={!!fout.delen} />
-                <label htmlFor="a-delen" className="text-sm leading-snug">Camperverkoop.nl mag deze aanvraag delen met maximaal drie camper- of caravanbedrijven, die mij hierover mogen bellen of mailen. Ik heb de <a href="/privacyverklaring" target="_blank" className="underline">privacyverklaring</a> en de <a href="/algemene-voorwaarden" target="_blank" className="underline">voorwaarden</a> gelezen.</label>
+                <label htmlFor="a-delen" className="leading-snug">Ik ga akkoord met de <a href="/algemene-voorwaarden" target="_blank" className="underline">algemene voorwaarden</a> en de <a href="/privacyverklaring" target="_blank" className="underline">privacyverklaring</a>.</label>
               </div>
               {fout.delen && <p role="alert" className="mt-1 text-sm font-semibold text-fout">{fout.delen}</p>}
             </div>

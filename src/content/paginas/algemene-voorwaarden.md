@@ -16,8 +16,9 @@ Camperverkoop.nl is een dienst van Wilgenhuys B.V., gevestigd aan de Amstelveens
 
 1. Wij brengen verkopers van campers en caravans in contact met bedrijven die mogelijk willen kopen.
 2. Wij kopen zelf niet, doen geen bod en taxeren niet.
-3. Wij sturen een aanvraag naar maximaal drie bedrijven. Wij mogen een aanvraag ook niet doorsturen, bijvoorbeeld als er gegevens ontbreken.
-4. Wij beloven niet dat een bedrijf reageert, een bod doet of een bepaalde prijs betaalt.
+3. Met uw aanvraag vraagt u ons om uw gegevens en die van uw voertuig te delen met maximaal drie camper- of caravanbedrijven. Deze bedrijven mogen u over de aanvraag bellen of mailen.
+4. Wij mogen een aanvraag ook niet doorsturen, bijvoorbeeld als er gegevens ontbreken.
+5. Wij beloven niet dat een bedrijf reageert, een bod doet of een bepaalde prijs betaalt.
 
 ## 3. Wat kost het?
 

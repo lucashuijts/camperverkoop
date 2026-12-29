@@ -15,7 +15,7 @@ formulier: bedrijf
 - Foto's
 - Naam, telefoonnummer, e-mailadres, plaats en provincie
 
-De verkoper heeft toestemming gegeven om gebeld of gemaild te worden over deze verkoop.
+De verkoper gaat er bij de aanvraag mee akkoord dat u belt of mailt over deze verkoop.
 
 ## Alleen wat bij u past
 

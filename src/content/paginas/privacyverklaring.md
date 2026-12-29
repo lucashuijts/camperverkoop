@@ -20,7 +20,7 @@ Wilgenhuys B.V., Amstelveenseweg 108-3, 1075 XJ Amsterdam, KVK 96829931. Vragen 
 
 ## Waarom, en op welke grond?
 
-We gebruiken uw aanvraag om bedrijven te zoeken die uw camper of caravan mogelijk willen kopen. We delen de aanvraag alleen met uw toestemming. Die toestemming kunt u altijd intrekken. Dat geldt niet voor wat er daarvoor al is gebeurd.
+We gebruiken uw aanvraag om bedrijven te zoeken die uw camper of caravan mogelijk willen kopen. Daarvoor delen we uw aanvraag met maximaal drie camper- of caravanbedrijven. Zij mogen u over deze aanvraag bellen of mailen. Dat is nodig om uit te voeren wat u ons vraagt, volgens onze [algemene voorwaarden](/algemene-voorwaarden). Wilt u dat we stoppen, mail ons dan. We sturen uw aanvraag daarna niet verder door.
 
 Berichten en bedrijfsgegevens gebruiken we om te reageren en afspraken uit te voeren. Dat doen we op basis van ons gerechtvaardigd belang of een overeenkomst.
 
@@ -48,4 +48,4 @@ Deze site plaatst geen cookies en gebruikt geen programma's die uw bezoek volgen
 
 ## Uw rechten
 
-U kunt ons vragen om uw gegevens in te zien, te verbeteren, te verwijderen of over te dragen. U kunt ook bezwaar maken of uw toestemming intrekken. Mail ons, dan reageren we binnen een maand. Bent u niet tevreden, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.
+U kunt ons vragen om uw gegevens in te zien, te verbeteren, te verwijderen of over te dragen. U kunt ook bezwaar maken. Mail ons, dan reageren we binnen een maand. Bent u niet tevreden, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.

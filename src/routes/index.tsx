@@ -12,7 +12,7 @@ const FAQ: Vraag[] = [
   { q: "Wat kost het om mijn camper via Camperverkoop.nl te verkopen?", a: "Niets. Het bedrijf dat uw aanvraag ontvangt, betaalt ons een vergoeding. U betaalt geen advertentie, geen commissie en geen inschrijving." },
   { q: "Koopt Camperverkoop.nl zelf campers?", a: "Nee. Wij brengen u in contact met camper- en caravanbedrijven. Een verkoop sluit u rechtstreeks met het bedrijf." },
   { q: "Krijg ik zeker een bod?", a: "Dat kunnen we niet beloven. Het hangt af van merk, leeftijd, staat en waar bedrijven op dat moment naar zoeken. Is er interesse, dan neemt een bedrijf zelf contact met u op." },
-  { q: "Wie krijgt mijn gegevens?", a: "Maximaal drie bedrijven die passen bij uw voertuig en regio. We vragen daar vooraf uw toestemming voor en verkopen uw gegevens niet aan adverteerders." },
+  { q: "Wie krijgt mijn gegevens?", a: "Maximaal drie bedrijven die passen bij uw voertuig en regio. We verkopen uw gegevens niet aan adverteerders." },
   { q: "Kan ik ook een oude camper of een camper met schade aanmelden?", a: "Ja. Geef het bouwjaar en de schade eerlijk op, dan zoeken we een bedrijf dat zulke campers inkoopt." },
 ];
 
