@@ -1,5 +1,4 @@
 import { HeadContent, Outlet, Scripts, createRootRoute, useRouterState } from "@tanstack/react-router";
-import { useEffect } from "react";
 import css from "../styles.css?url";
 import { Kop, MobieleKnop, Onderkant } from "@/components/Opzet";
 import { ADRES, BEDRIJF, EMAIL, MERK, SITE_URL } from "@/lib/site";
@@ -28,14 +27,6 @@ export const Route = createRootRoute({
 
 function Basis() {
   const pad = useRouterState({ select: (s) => s.location.pathname });
-  // De knop onderin verschijnt als het formulier uit beeld is.
-  useEffect(() => {
-    const form = document.getElementById("aanvraag"), knop = document.querySelector<HTMLElement>("[data-knop]");
-    if (!form || !knop) return;
-    const io = new IntersectionObserver(([e]) => { knop.dataset.toon = e && !e.isIntersecting ? "ja" : "nee"; });
-    io.observe(form);
-    return () => io.disconnect();
-  }, [pad]);
   return (
     <html lang="nl">
       <head><HeadContent /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATIE) }} /></head>

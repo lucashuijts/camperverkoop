@@ -31,3 +31,11 @@ Zet `public/fotos/<naam>.webp` (1280 breed) en `<naam>-klein.webp` (640 breed) n
 5. Voeg de site toe aan Google Search Console en dien `sitemap.xml` in.
 
 Elke publicatie kost Netlify-credits. Bundel wijzigingen dus zo veel mogelijk.
+
+## Snelheid
+
+Na het bouwen haalt `scripts/licht.mjs` React en de router uit elke pagina en zet het de stijl in de HTML. Er blijft één klein script over, `src/eiland.tsx`, met Preact. Dat doet de formulieren, het menu en de knop onderin.
+
+- Gebruik op pagina's dus geen `useState`, `useEffect` of `onClick`. Die werken alleen binnen `AanvraagFormulier` en `BerichtFormulier`.
+- De lettertypen in `public/fonts` zijn verkleind. Overpass heeft gewicht 600 tot 800, Atkinson 400 tot 700, met alleen West- en Midden-Europese tekens.
+- Voeg geen volgscripts, externe lettertypen of zware afbeeldingen toe.

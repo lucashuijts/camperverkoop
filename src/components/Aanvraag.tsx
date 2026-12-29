@@ -40,7 +40,11 @@ function Rij({ id, label, fout, hulp, children }: { id: string; label: string; f
   );
 }
 
-export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
+export const Aanvraag = ({ soort = "Camper" }: { soort?: string }) => (
+  <div className="contents" data-eiland="aanvraag" data-props={JSON.stringify({ soort })}><AanvraagFormulier soort={soort} /></div>
+);
+
+export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
   const [stap, setStap] = useState(0);
   const [v, setV] = useState<Velden>({ ...LEEG, soort });
   const [delen, setDelen] = useState(false);
@@ -78,7 +82,7 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
         });
         setFout({});
       } catch { if (!stop.signal.aborted) setRdw("De RDW is nu niet bereikbaar. Vul merk en bouwjaar zelf in."); }
-    }, 350);
+    }, 150);
     return () => { clearTimeout(t); stop.abort(); };
   }, [v.kenteken]);
 

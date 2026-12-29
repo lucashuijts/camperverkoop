@@ -1,8 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { EMAIL, verstuurFormulier } from "@/lib/site";
+import { verstuurFormulier } from "@/lib/site";
 
 // Eenvoudig formulier voor contact en voor bedrijven die aanvragen willen ontvangen.
-export function Bericht({ bedrijf = false }: { bedrijf?: boolean }) {
+export const Bericht = ({ bedrijf = false }: { bedrijf?: boolean }) => (
+  <div className="contents" data-eiland="bericht" data-props={JSON.stringify({ bedrijf })}><BerichtFormulier bedrijf={bedrijf} /></div>
+);
+
+export function BerichtFormulier({ bedrijf = false }: { bedrijf?: boolean }) {
   const [staat, setStaat] = useState<"open" | "bezig" | "klaar" | "fout">("open");
   async function verstuur(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,7 +34,7 @@ export function Bericht({ bedrijf = false }: { bedrijf?: boolean }) {
       <div><label className="mb-1 block font-semibold text-blauw" htmlFor="b-bericht">{bedrijf ? "Wat zoekt u?" : "Bericht"}</label>
         <textarea id="b-bericht" name="bericht" rows={4} required className="veld" placeholder={bedrijf ? "Bijv. buscampers vanaf 2012, of juist oudere campers" : ""} /></div>
       <button className="knop w-full" disabled={staat === "bezig"}>{staat === "bezig" ? "Bezig met versturen" : "Bericht versturen"}</button>
-      {staat === "fout" && <p role="alert" className="font-semibold text-fout">Versturen is niet gelukt. Mail ons op <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
+      {staat === "fout" && <p role="alert" className="font-semibold text-fout">Versturen is niet gelukt. Probeer het over een paar minuten nog een keer.</p>}
     </form>
   );
 }
