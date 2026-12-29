@@ -7,7 +7,7 @@ groep: info
 ---
 ## Stap voor stap
 
-1. **U meldt uw camper of caravan aan.** Met het kenteken halen we merk en bouwjaar op uit de openbare gegevens van de RDW. U vult de staat, foto's en uw contactgegevens aan.
+1. **U meldt uw camper of caravan aan.** Met het kenteken halen we merk en bouwjaar op uit de openbare gegevens van de RDW. U vult de opties, foto's en uw contactgegevens aan.
 2. **Wij lezen de aanvraag na.** Ontbreekt er iets belangrijks, dan nemen we contact op.
 3. **Wij kiezen maximaal drie bedrijven.** We letten op soort voertuig, bouwjaar en regio.
 4. **Een bedrijf neemt contact met u op.** Dat gebeurt alleen als er interesse is. Het bedrijf stelt vragen, doet een eerste voorstel of maakt een afspraak.

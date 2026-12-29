@@ -6,15 +6,14 @@ import { metStreepjes, schoon, zoekKenteken } from "@/lib/kenteken";
 // verschijnt pas als Netlify de aanvraag heeft ontvangen.
 const MAX_BYTES = 7.5 * 1024 * 1024;
 const LEEG = {
-  soort: "Camper", kenteken: "", merk: "", bouwjaar: "", km: "", versnelling: "", staat: "", prijs: "", opmerking: "",
+  soort: "Camper", kenteken: "", merk: "", bouwjaar: "", km: "", versnelling: "", prijs: "", opmerking: "",
   naam: "", telefoon: "", email: "", plaats: "", provincie: "",
 };
 type Velden = typeof LEEG;
 type Sleutel = keyof Velden | "delen" | "fotos";
 type Fouten = Partial<Record<Sleutel, string>>;
-const STATEN = ["Goed onderhouden", "Gebruikssporen", "Schade, vocht of defect", "Weet ik niet"];
 const VERSNELLING = ["Handgeschakeld", "Automaat", "Weet ik niet"];
-const STAPPEN = ["Voertuig", "Staat en prijs", "Uw gegevens"];
+const STAPPEN = ["Voertuig", "Details en prijs", "Uw gegevens"];
 
 // Foto's van een telefoon zijn vaak 4 MB of meer. Verkleinen scheelt veel wachttijd.
 async function verklein(f: File): Promise<File> {
@@ -95,7 +94,6 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
       const j = Number(v.bouwjaar);
       if (!(j >= 1950 && j <= new Date().getFullYear() + 1)) f.bouwjaar = "Vul een jaartal in, bijvoorbeeld 2014";
     }
-    if (s === 1 && !v.staat) f.staat = "Kies de staat van uw voertuig";
     if (s === 1 && fotos.reduce((t, x) => t + x.size, 0) > MAX_BYTES) f.fotos = "De foto's zijn samen te groot. Haal er een paar weg.";
     if (s === 2) {
       if (v.naam.trim().length < 2) f.naam = "Vul uw naam in";
@@ -145,8 +143,8 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
     subject: `Aanvraag ${v.soort.toLowerCase()}: ${v.merk} uit ${v.bouwjaar}, ${v.provincie}`,
     soort: v.soort, kenteken: metStreepjes(v.kenteken) || "niet ingevuld", merk: v.merk, bouwjaar: v.bouwjaar,
     groep: oud ? "Voor 2012" : "Vanaf 2012", kilometerstand: caravan ? "n.v.t." : v.km || "niet ingevuld",
-    versnelling: caravan ? "n.v.t." : v.versnelling || "niet ingevuld", staat: v.staat,
-    richtprijs: v.prijs || "niet ingevuld", opmerking: v.opmerking || "geen", naam: v.naam, telefoon: v.telefoon, email: v.email.trim(),
+    versnelling: caravan ? "n.v.t." : v.versnelling || "niet ingevuld",
+    vraagprijs: v.prijs || "niet ingevuld", opmerking: v.opmerking || "geen", naam: v.naam, telefoon: v.telefoon, email: v.email.trim(),
     plaats: v.plaats.trim() || "niet ingevuld", provincie: v.provincie, akkoord: delen ? "Ja" : "Nee", website: valstrik.current?.value ?? "",
   });
 
@@ -194,7 +192,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
               <p id="a-rdw" aria-live="polite" className={`mt-1 text-base ${fout.kenteken ? "font-semibold text-fout" : "text-zacht"}`}>{fout.kenteken ?? (rdw || "Wij vullen merk en bouwjaar dan voor u in.")}</p>
             </div>
             <div className="grid grid-cols-[1fr_7rem] gap-3">
-              {inp("merk", "Merk en model", { ph: caravan ? "Bijv. Knaus Sport 450" : "Bijv. Hymer B 544" })}
+              {inp("merk", "Merk en model", { ph: caravan ? "Knaus Sport 450" : "Hymer B 544" })}
               {inp("bouwjaar", "Bouwjaar", { ph: "2014", mode: "numeric" })}
             </div>
             {!caravan && /^(fiat|ford|peugeot|citro|renault|mercedes|volkswagen|iveco|man)/i.test(v.merk) && (
@@ -203,20 +201,15 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
           </div>
 
           <div className={stap === 1 ? "mt-5 space-y-4" : "hidden"}>
-            <Rij id="a-staat" label="In welke staat is hij?" fout={fout.staat}>
-              <select id="a-staat" className="veld" value={v.staat} onChange={(e) => zet("staat", e.target.value)} aria-invalid={!!fout.staat}>
-                <option value="">Maak een keuze</option>{STATEN.map((s) => <option key={s}>{s}</option>)}
-              </select>
-            </Rij>
             {!caravan && <div className="grid grid-cols-2 gap-3">
-              {inp("km", "Kilometerstand", { ph: "Bijv. 95.000", mode: "numeric" })}
+              {inp("km", "Kilometerstand", { ph: "95.000", mode: "numeric" })}
               <Rij id="a-versnelling" label="Versnellingsbak">
                 <select id="a-versnelling" className="veld" value={v.versnelling} onChange={(e) => zet("versnelling", e.target.value)}>
                   <option value="">Kies</option>{VERSNELLING.map((s) => <option key={s}>{s}</option>)}
                 </select>
               </Rij>
             </div>}
-            {inp("prijs", "Richtprijs in euro", { ph: "Bijv. 25.000", mode: "numeric", hulp: "Niet verplicht. Het helpt een bedrijf wel om te zien of uw verwachting past." })}
+            {inp("prijs", "Vraagprijs in euro", { ph: "7.500", mode: "numeric", hulp: "Niet verplicht. Het helpt een bedrijf wel om te zien of uw verwachting past." })}
             <Rij id="a-opmerking" label="Opties en bijzonderheden">
               <textarea id="a-opmerking" rows={6} className="veld" value={v.opmerking} onChange={(e) => zet("opmerking", e.target.value)} placeholder={`Vermeld hier bijzondere opties en extra's, zoals ${caravan ? "een mover, luifel, voortent of airco" : "zonnepanelen, luifel, airco, trekhaak of fietsendrager"}. Noem ook onderhoud, slaapplaatsen en schade.`} />
             </Rij>

@@ -14,7 +14,7 @@ Wilgenhuys B.V., Amstelveenseweg 108-3, 1075 XJ Amsterdam, KVK 96829931. Vragen 
 
 ## Welke gegevens gebruiken we?
 
-- **Bij een aanvraag.** Uw naam, telefoonnummer, e-mailadres, plaats en provincie. Ook de gegevens van uw voertuig, zoals kenteken, merk, bouwjaar, kilometerstand, staat, richtprijs, bijzonderheden en foto's.
+- **Bij een aanvraag.** Uw naam, telefoonnummer, e-mailadres, plaats en provincie. Ook de gegevens van uw voertuig, zoals kenteken, merk, bouwjaar, kilometerstand, versnellingsbak, vraagprijs, bijzonderheden en foto's.
 - **Bij een bericht of aanmelding als bedrijf.** De gegevens die u in dat formulier invult.
 - **Technische gegevens.** Onze hostingpartij verwerkt IP-adressen om de site te tonen en te beveiligen.
 

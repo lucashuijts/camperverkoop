@@ -39,3 +39,5 @@ Na het bouwen haalt `scripts/licht.mjs` React en de router uit elke pagina en ze
 - Gebruik op pagina's dus geen `useState`, `useEffect` of `onClick`. Die werken alleen binnen `AanvraagFormulier` en `BerichtFormulier`.
 - De lettertypen in `public/fonts` zijn verkleind. Overpass heeft gewicht 600 tot 800, Atkinson 400 tot 700, met alleen West- en Midden-Europese tekens.
 - Voeg geen volgscripts, externe lettertypen of zware afbeeldingen toe.
+
+Het veld "staat" is op verzoek van Lucas uit het formulier gehaald, omdat het te subjectief is. Zet het niet terug.

@@ -37,9 +37,9 @@ Extra's zoals zonnepanelen, een tweede accu of een satellietschotel maken een ca
 ## Veelgestelde vragen
 
 ### Kunnen jullie een prijs noemen op basis van mijn kenteken?
-Het kenteken geeft merk en bouwjaar, maar niets over onderhoud of indeling. Vul daarom ook de staat in en voeg foto's toe. Dan kan een bedrijf gericht reageren.
+Het kenteken geeft merk en bouwjaar, maar niets over onderhoud of indeling. Vermeld daarom ook opties, onderhoud en schade en voeg foto's toe. Dan kan een bedrijf gericht reageren.
 
-### Moet ik een richtprijs invullen?
+### Moet ik een vraagprijs invullen?
 Dat is niet verplicht. Het helpt een bedrijf wel om snel te zien of uw verwachting past bij wat het kan betalen.
 
 ### Is mijn camper meer waard in het voorjaar?

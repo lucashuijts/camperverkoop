@@ -10,8 +10,8 @@ formulier: bedrijf
 ## Wat zit er in een aanvraag?
 
 - Kenteken, merk, model en bouwjaar
-- Kilometerstand, staat en bijzonderheden
-- Richtprijs, als de verkoper die heeft opgegeven
+- Kilometerstand, versnellingsbak, opties en bijzonderheden
+- Vraagprijs, als de verkoper die heeft opgegeven
 - Foto's
 - Naam, telefoonnummer, e-mailadres, plaats en provincie
 

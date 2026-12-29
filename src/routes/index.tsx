@@ -52,7 +52,7 @@ function Home() {
       <section className="kader pt-16">
         <h2 className="text-3xl">Zo werkt het</h2>
         <ol className="mt-6 grid gap-8 md:grid-cols-3">
-          {[["Vul uw gegevens in", "Met het kenteken halen we merk en bouwjaar op bij de RDW. U vult de staat, een richtprijs en een paar foto's aan."],
+          {[["Vul uw gegevens in", "Met het kenteken halen we merk en bouwjaar op bij de RDW. U vult de opties, een vraagprijs en een paar foto's aan."],
             ["Wij zoeken passende bedrijven", "We kijken naar type, bouwjaar en regio. Uw aanvraag gaat naar maximaal drie bedrijven die zulke campers inkopen."],
             ["U spreekt het bedrijf zelf", "Is er interesse, dan belt of mailt het bedrijf u. U maakt samen een afspraak en beslist of het bod goed genoeg is."]].map(([t, x], i) => (
             <li key={t}><span className="font-kop text-5xl font-black text-geel [-webkit-text-stroke:1.5px_var(--color-blauw)]" aria-hidden>{i + 1}</span><h3 className="mt-1 text-xl">{t}</h3><p className="mt-2">{x}</p></li>))}
