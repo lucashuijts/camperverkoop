@@ -33,6 +33,7 @@ function Home() {
             <ul className="mt-8 hidden max-w-xl space-y-3 text-lg lg:block">
               {["Geen advertentie en geen onbekenden aan de deur", "Bedrijven met een RDW-erkenning of BOVAG-lidmaatschap", "U beslist zelf of u op een bod ingaat"].map((t) => <li key={t} className="border-l-4 border-geel pl-4">{t}</li>)}
             </ul>
+            <div className="mt-10 hidden max-w-md lg:block"><Voertuig type="half-integraal" className="block w-full" /><div className="strepen" aria-hidden /></div>
           </div>
           <Aanvraag />
         </div>
@@ -82,7 +83,12 @@ function Home() {
         <p className="mt-5 max-w-3xl">Ook campers en caravans van Bavaria, Benimar, Carado, Challenger, Chausson, Concorde, Eriba, Fendt, Fiat, Ford, Frankia, Kip, Laika, LMC, McLouis, Mercedes, Niesmann+Bischoff, Pilote, Pössl, Rapido, Rimor, Roller Team, Sunlight, Tabbert, Weinsberg en Westfalia meldt u hier aan. Staat uw merk er niet bij? U kunt elk merk aanmelden.</p></section>
 
       <section className="kader pt-16"><h2 className="text-3xl">Veelgestelde vragen</h2>
-        <div className="mt-5 max-w-3xl">{FAQ.map((f) => <details key={f.q} className="border-t border-lijn py-4"><summary className="cursor-pointer font-kop text-lg font-bold text-blauw">{f.q}</summary><p className="mt-2">{f.a}</p></details>)}</div></section>
+        <div className="mt-5 max-w-3xl">{FAQ.map((f) => <details key={f.q} className="border-t border-lijn py-4"><summary className="cursor-pointer font-kop text-lg font-bold text-blauw">{f.q}</summary><p className="mt-2">{f.a}</p></details>)}</div>
+        <p className="mt-8"><a href="#aanvraag" className="knop px-8 text-lg">Meld uw camper gratis aan</a></p></section>
+
+      <section className="kader pt-16"><div className="rounded-lg bg-nevel p-6 sm:p-8"><h2 className="text-2xl">Wie zit er achter Camperverkoop.nl?</h2>
+        <p className="mt-3 max-w-3xl">Camperverkoop.nl is een dienst van Wilgenhuys B.V. uit Amsterdam, ingeschreven bij de Kamer van Koophandel onder nummer 96829931. Wij kopen zelf geen campers. Wij zoeken het bedrijf dat bij uw camper past, en dat bedrijf betaalt ons daarvoor.</p>
+        <p className="mt-3"><a className="underline" href="/over-ons">Meer over ons</a></p></div></section>
 
       <section className="kader pt-16"><h2 className="text-3xl">Uit de blog</h2>
         <ul className="mt-5 grid gap-8 md:grid-cols-3">{BLOGS.slice(0, 3).map((b) => <li key={b.slug}><h3 className="text-xl"><a className="underline underline-offset-4" href={`/blog/${b.slug}`}>{b.titel}</a></h3><p className="mt-2">{b.omschrijving}</p></li>)}</ul></section>

@@ -1,20 +1,20 @@
 ---
 titel: Oude camper verkopen
 googletitel: Oude camper verkopen, ook van voor 2012 | Camperverkoop.nl
-omschrijving: Oude camper verkopen? Niet elke dealer koopt campers van 15 jaar of ouder in. Wij zoeken bedrijven die dat wel doen. Gratis aanmelden.
-intro: Is uw camper vijftien, twintig of dertig jaar oud? Veel dealers haken dan af. Er zijn ook bedrijven die juist oudere campers zoeken.
+omschrijving: Oude camper verkopen? Wij zoeken bedrijven die campers van 15 jaar of ouder inkopen. Meld uw camper gratis en zonder verplichting aan.
+intro: Is uw camper vijftien, twintig of dertig jaar oud? Er zijn bedrijven die juist oudere campers zoeken. U meldt hem hier gratis aan.
 groep: dienst
 beeld: alkoof
 ---
-## Waarom zeggen veel dealers nee?
-
-Een dealer geeft garantie en wil weinig verrassingen. Bij een oudere camper is de kans op vocht, roest en slijtage groter. Ook kunnen onderdelen lastig te krijgen zijn. Daarom hanteren veel dealers een grens in bouwjaar. Dat zegt iets over hun manier van werken, niet over uw camper.
-
-## Wie koopt een oude camper wel?
+## Wie koopt een oude camper?
 
 - Handelaren die campers zelf opknappen en doorverkopen
 - Bedrijven die ook aan klanten buiten Nederland verkopen
 - Kopers die een bepaald model of een klassieker zoeken
+
+## Zei een dealer al nee?
+
+Dat hoeft niets te zeggen over uw camper. Een dealer geeft garantie en wil weinig verrassingen. Bij een oudere camper is de kans op vocht, roest en slijtage groter. Ook kunnen onderdelen lastig te krijgen zijn. Daarom hanteren veel dealers een grens in bouwjaar. Een ander bedrijf denkt daar misschien anders over.
 
 ## Wat maakt een oude camper gewild?
 

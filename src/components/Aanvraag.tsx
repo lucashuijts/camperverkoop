@@ -96,7 +96,6 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
       if (v.naam.trim().length < 2) f.naam = "Vul uw naam in";
       if (v.telefoon.replace(/\D/g, "").length < 10) f.telefoon = "Vul een telefoonnummer van 10 cijfers in";
       if (!/^\S+@\S+\.\S{2,}$/.test(v.email.trim())) f.email = "Vul een geldig e-mailadres in";
-      if (v.plaats.trim().length < 2) f.plaats = "Vul de plaats in";
       if (!v.provincie) f.provincie = "Kies de provincie";
       if (!delen) f.delen = "Ga akkoord met de voorwaarden en privacyverklaring om te versturen";
     }
@@ -142,12 +141,12 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
     soort: v.soort, kenteken: metStreepjes(v.kenteken) || "niet ingevuld", merk: v.merk, bouwjaar: v.bouwjaar,
     groep: oud ? "Voor 2012" : "Vanaf 2012", kilometerstand: caravan ? "n.v.t." : v.km || "niet ingevuld", staat: v.staat,
     richtprijs: v.prijs || "niet ingevuld", opmerking: v.opmerking || "geen", naam: v.naam, telefoon: v.telefoon, email: v.email.trim(),
-    plaats: v.plaats, provincie: v.provincie, akkoord: delen ? "Ja" : "Nee", website: valstrik.current?.value ?? "",
+    plaats: v.plaats.trim() || "niet ingevuld", provincie: v.provincie, akkoord: delen ? "Ja" : "Nee", website: valstrik.current?.value ?? "",
   });
 
   return (
     <form ref={form} id="aanvraag" onSubmit={verstuur} noValidate
-      className="w-full scroll-mt-20 rounded-lg border-2 border-blauw bg-white p-5 sm:p-6">
+      className="w-full scroll-mt-20 self-start rounded-lg border-2 border-blauw bg-white p-5 sm:p-6">
       <input ref={valstrik} type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       {stap === 3 ? (
@@ -163,7 +162,7 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
       ) : (
         <>
           <div className="flex items-baseline justify-between gap-3">
-            <h2 data-stapkop tabIndex={-1} className="text-xl outline-none">{stap === 0 ? "Wat wilt u verkopen?" : STAPPEN[stap]}</h2>
+            <h2 data-stapkop tabIndex={-1} className="text-xl outline-none">{stap === 0 ? `Meld uw ${caravan ? "caravan" : "camper"} gratis aan` : STAPPEN[stap]}</h2>
             <span className="shrink-0 text-base text-zacht">Stap {stap + 1} van 3</span>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-1" aria-hidden>{STAPPEN.map((s, i) => <span key={s} className={`h-1.5 ${i <= stap ? "bg-geel" : "bg-lucht"}`} />)}</div>
@@ -186,7 +185,7 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
                   aria-invalid={!!fout.kenteken} aria-describedby="a-rdw"
                   className="w-full min-w-0 bg-transparent px-2 pt-1 text-center font-kop text-3xl font-extrabold tracking-wide text-black outline-none placeholder:text-black/35" />
               </div>
-              <p id="a-rdw" aria-live="polite" className={`mt-1 text-base ${fout.kenteken ? "font-semibold text-fout" : "text-zacht"}`}>{fout.kenteken ?? (rdw || "Met het kenteken vullen we merk en bouwjaar voor u in.")}</p>
+              <p id="a-rdw" aria-live="polite" className={`mt-1 text-base ${fout.kenteken ? "font-semibold text-fout" : "text-zacht"}`}>{fout.kenteken ?? (rdw || "Wij vullen merk en bouwjaar dan voor u in.")}</p>
             </div>
             <div className="grid grid-cols-[1fr_7rem] gap-3">
               {inp("merk", "Merk en model", { ph: caravan ? "Bijv. Knaus Sport 450" : "Bijv. Hymer B 544" })}
@@ -229,11 +228,12 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
           </div>
 
           <div className={stap === 2 ? "mt-5 space-y-4" : "hidden"}>
+            <p className="rounded bg-nevel px-4 py-3 text-base">Uw gegevens gaan naar maximaal drie bedrijven, zodat zij u over deze {caravan ? "caravan" : "camper"} kunnen bellen of mailen. U krijgt van ons geen reclame.</p>
             {inp("naam", "Naam", { ac: "name" })}
             {inp("telefoon", "Telefoonnummer", { type: "tel", ac: "tel", mode: "tel" })}
             {inp("email", "E-mailadres", { type: "email", ac: "email", mode: "email" })}
-            <div className="grid grid-cols-2 gap-3">
-              {inp("plaats", "Plaats", { ac: "address-level2" })}
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-3">
+              {inp("plaats", "Plaats (hoeft niet)", { ac: "address-level2" })}
               <Rij id="a-provincie" label="Provincie" fout={fout.provincie}>
                 <select id="a-provincie" className="veld" value={v.provincie} onChange={(e) => zet("provincie", e.target.value)} aria-invalid={!!fout.provincie}>
                   <option value="">Kies</option>{PROVINCIES.map((p) => <option key={p}>{p}</option>)}
@@ -251,10 +251,10 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
 
           <div className="mt-5 flex gap-2">
             {stap > 0 && <button type="button" onClick={() => ga(stap - 1)} className="min-h-12 rounded-md border-2 border-blauw px-4 font-kop font-bold text-blauw hover:bg-nevel">Terug</button>}
-            <button type="submit" disabled={bezig} className="knop flex-1 text-lg">{stap < 2 ? "Volgende" : bezig ? "Bezig met versturen" : "Aanvraag versturen"}</button>
+            <button type="submit" disabled={bezig} className="knop flex-1 text-lg">{stap === 0 ? "Verder met aanmelden" : stap === 1 ? "Verder" : bezig ? "Bezig met versturen" : "Aanvraag versturen"}</button>
           </div>
           {mislukt && <p role="alert" className="mt-3 font-semibold text-fout">Versturen is niet gelukt. Uw gegevens staan er nog. Probeer het over een paar minuten nog een keer.</p>}
-          <p className="mt-3 text-center text-base text-zacht">Gratis en zonder verplichting</p>
+          <p className="mt-3 text-center text-base text-zacht">{stap === 0 ? "Gratis, en alleen erkende bedrijven" : "Gratis en zonder verplichting"}</p>
         </>
       )}
     </form>
