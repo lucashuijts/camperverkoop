@@ -6,7 +6,7 @@ import { metStreepjes, schoon, zoekKenteken } from "@/lib/kenteken";
 // verschijnt pas als Netlify de aanvraag heeft ontvangen.
 const MAX_BYTES = 7.5 * 1024 * 1024;
 const LEEG = {
-  soort: "Camper", kenteken: "", merk: "", bouwjaar: "", km: "", versnelling: "", prijs: "", opmerking: "",
+  soort: "Camper", kenteken: "", merk: "", bouwjaar: "", km: "", versnelling: "", prijs: "", advertentie: "", opmerking: "",
   naam: "", telefoon: "", email: "", plaats: "", provincie: "",
 };
 type Velden = typeof LEEG;
@@ -132,7 +132,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
     setBezig(false);
   }
 
-  const inp = (k: keyof Velden, label: string, o: { type?: string; ph?: string; ac?: string; mode?: "numeric" | "tel" | "email"; hulp?: string } = {}) => (
+  const inp = (k: keyof Velden, label: string, o: { type?: string; ph?: string; ac?: string; mode?: "numeric" | "tel" | "email" | "url"; hulp?: string } = {}) => (
     <Rij id={`a-${k}`} label={label} fout={fout[k]} hulp={o.hulp}>
       <input id={`a-${k}`} className="veld" type={o.type ?? "text"} inputMode={o.mode} placeholder={o.ph} autoComplete={o.ac ?? "off"} value={v[k]}
         onChange={(e) => zet(k, e.target.value)} aria-invalid={!!fout[k]} aria-describedby={fout[k] ? `a-${k}-fout` : o.hulp ? `a-${k}-hulp` : undefined} />
@@ -144,7 +144,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
     soort: v.soort, kenteken: metStreepjes(v.kenteken) || "niet ingevuld", merk: v.merk, bouwjaar: v.bouwjaar,
     groep: oud ? "Voor 2012" : "Vanaf 2012", kilometerstand: caravan ? "n.v.t." : v.km || "niet ingevuld",
     versnelling: caravan ? "n.v.t." : v.versnelling || "niet ingevuld",
-    vraagprijs: v.prijs || "niet ingevuld", opmerking: v.opmerking || "geen", naam: v.naam, telefoon: v.telefoon, email: v.email.trim(),
+    vraagprijs: v.prijs || "niet ingevuld", advertentie: v.advertentie.trim() || "niet ingevuld", opmerking: v.opmerking || "geen", naam: v.naam, telefoon: v.telefoon, email: v.email.trim(),
     plaats: v.plaats.trim() || "niet ingevuld", provincie: v.provincie, akkoord: delen ? "Ja" : "Nee", website: valstrik.current?.value ?? "",
   });
 
@@ -201,6 +201,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
           </div>
 
           <div className={stap === 1 ? "mt-5 space-y-4" : "hidden"}>
+            {inp("advertentie", `${caravan ? "Caravan" : "Camper"}advertentie (hoeft niet)`, { ph: "Link naar Marktplaats", mode: "url" })}
             {!caravan && <div className="grid grid-cols-2 gap-3">
               {inp("km", "Kilometerstand", { ph: "95.000", mode: "numeric" })}
               <Rij id="a-versnelling" label="Versnellingsbak">
@@ -209,7 +210,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
                 </select>
               </Rij>
             </div>}
-            {inp("prijs", "Vraagprijs in euro", { ph: "7.500", mode: "numeric", hulp: "Niet verplicht. Het helpt een bedrijf wel om te zien of uw verwachting past." })}
+            {inp("prijs", "Vraagprijs", { ph: "€ 7.500", mode: "numeric", hulp: "Niet verplicht. Het helpt een bedrijf wel om te zien of uw verwachting past." })}
             <Rij id="a-opmerking" label="Opties en bijzonderheden">
               <textarea id="a-opmerking" rows={6} className="veld" value={v.opmerking} onChange={(e) => zet("opmerking", e.target.value)} placeholder={`Vermeld hier bijzondere opties en extra's, zoals ${caravan ? "een mover, luifel, voortent of airco" : "zonnepanelen, luifel, airco, trekhaak of fietsendrager"}. Noem ook onderhoud, slaapplaatsen en schade.`} />
             </Rij>
