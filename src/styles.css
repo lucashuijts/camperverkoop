@@ -39,6 +39,7 @@
 }
 @utility veld {
   width: 100%; min-height: 3.25rem; border: 2px solid #7389a1; border-radius: 0.375rem; background: #fff; padding: 0.5rem 0.75rem; font-size: 1.125rem; color: var(--color-tekst);
+  &::placeholder { color: #66758a; opacity: 1; }
   &[aria-invalid="true"] { border-color: var(--color-fout); }
 }
 

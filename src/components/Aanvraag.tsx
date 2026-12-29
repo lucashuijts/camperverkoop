@@ -6,13 +6,14 @@ import { metStreepjes, schoon, zoekKenteken } from "@/lib/kenteken";
 // verschijnt pas als Netlify de aanvraag heeft ontvangen.
 const MAX_BYTES = 7.5 * 1024 * 1024;
 const LEEG = {
-  soort: "Camper", kenteken: "", merk: "", bouwjaar: "", km: "", staat: "", prijs: "", opmerking: "",
+  soort: "Camper", kenteken: "", merk: "", bouwjaar: "", km: "", versnelling: "", staat: "", prijs: "", opmerking: "",
   naam: "", telefoon: "", email: "", plaats: "", provincie: "",
 };
 type Velden = typeof LEEG;
 type Sleutel = keyof Velden | "delen" | "fotos";
 type Fouten = Partial<Record<Sleutel, string>>;
 const STATEN = ["Goed onderhouden", "Gebruikssporen", "Schade, vocht of defect", "Weet ik niet"];
+const VERSNELLING = ["Handgeschakeld", "Automaat", "Weet ik niet"];
 const STAPPEN = ["Voertuig", "Staat en prijs", "Uw gegevens"];
 
 // Foto's van een telefoon zijn vaak 4 MB of meer. Verkleinen scheelt veel wachttijd.
@@ -143,7 +144,8 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
   const velden = (): Record<string, string> => ({
     subject: `Aanvraag ${v.soort.toLowerCase()}: ${v.merk} uit ${v.bouwjaar}, ${v.provincie}`,
     soort: v.soort, kenteken: metStreepjes(v.kenteken) || "niet ingevuld", merk: v.merk, bouwjaar: v.bouwjaar,
-    groep: oud ? "Voor 2012" : "Vanaf 2012", kilometerstand: caravan ? "n.v.t." : v.km || "niet ingevuld", staat: v.staat,
+    groep: oud ? "Voor 2012" : "Vanaf 2012", kilometerstand: caravan ? "n.v.t." : v.km || "niet ingevuld",
+    versnelling: caravan ? "n.v.t." : v.versnelling || "niet ingevuld", staat: v.staat,
     richtprijs: v.prijs || "niet ingevuld", opmerking: v.opmerking || "geen", naam: v.naam, telefoon: v.telefoon, email: v.email.trim(),
     plaats: v.plaats.trim() || "niet ingevuld", provincie: v.provincie, akkoord: delen ? "Ja" : "Nee", website: valstrik.current?.value ?? "",
   });
@@ -206,13 +208,17 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
                 <option value="">Maak een keuze</option>{STATEN.map((s) => <option key={s}>{s}</option>)}
               </select>
             </Rij>
-            <div className={caravan ? "" : "grid grid-cols-2 gap-3"}>
-              {!caravan && inp("km", "Kilometerstand", { ph: "Bijv. 95.000", mode: "numeric" })}
-              {inp("prijs", "Richtprijs in euro", { ph: "Bijv. 25.000", mode: "numeric" })}
-            </div>
-            <p className="text-base text-zacht">Een richtprijs is niet verplicht. Het helpt een bedrijf wel om te zien of uw verwachting past.</p>
-            <Rij id="a-opmerking" label="Bijzonderheden">
-              <textarea id="a-opmerking" rows={3} className="veld" value={v.opmerking} onChange={(e) => zet("opmerking", e.target.value)} placeholder="Bijv. indeling, onderhoud, schade of opties" />
+            {!caravan && <div className="grid grid-cols-2 gap-3">
+              {inp("km", "Kilometerstand", { ph: "Bijv. 95.000", mode: "numeric" })}
+              <Rij id="a-versnelling" label="Versnellingsbak">
+                <select id="a-versnelling" className="veld" value={v.versnelling} onChange={(e) => zet("versnelling", e.target.value)}>
+                  <option value="">Kies</option>{VERSNELLING.map((s) => <option key={s}>{s}</option>)}
+                </select>
+              </Rij>
+            </div>}
+            {inp("prijs", "Richtprijs in euro", { ph: "Bijv. 25.000", mode: "numeric", hulp: "Niet verplicht. Het helpt een bedrijf wel om te zien of uw verwachting past." })}
+            <Rij id="a-opmerking" label="Opties en bijzonderheden">
+              <textarea id="a-opmerking" rows={6} className="veld" value={v.opmerking} onChange={(e) => zet("opmerking", e.target.value)} placeholder={`Vermeld hier bijzondere opties en extra's, zoals ${caravan ? "een mover, luifel, voortent of airco" : "zonnepanelen, luifel, airco, trekhaak of fietsendrager"}. Noem ook onderhoud, slaapplaatsen en schade.`} />
             </Rij>
             <div>
               <span className="mb-1 block font-semibold text-blauw">Foto's <span className="font-normal text-zacht">(mag u overslaan)</span></span>
