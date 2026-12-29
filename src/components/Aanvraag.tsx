@@ -169,7 +169,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
       ) : (
         <>
           <div className="flex items-baseline justify-between gap-3">
-            <h2 data-stapkop tabIndex={-1} className="text-xl outline-none">{stap === 0 ? `Meld uw ${caravan ? "caravan" : "camper"} gratis aan` : STAPPEN[stap]}</h2>
+            <h2 data-stapkop tabIndex={-1} className="text-xl outline-none">{stap === 0 ? <><span className="font-normal max-sm:block">Vrijblijvend</span> bod op uw {caravan ? "caravan" : "camper"}</> : STAPPEN[stap]}</h2>
             <span className="shrink-0 text-base text-zacht">Stap {stap + 1} van 3</span>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-1" aria-hidden>{STAPPEN.map((s, i) => <span key={s} className={`h-1.5 ${i <= stap ? "bg-geel" : "bg-lucht"}`} />)}</div>
@@ -192,7 +192,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
                   aria-invalid={!!fout.kenteken} aria-describedby="a-rdw"
                   className="w-full min-w-0 bg-transparent px-2 pt-1 text-center font-kop text-3xl font-extrabold tracking-wide text-black outline-none placeholder:text-black/35" />
               </div>
-              <p id="a-rdw" aria-live="polite" className={`mt-1 text-base ${fout.kenteken ? "font-semibold text-fout" : "text-zacht"}`}>{fout.kenteken ?? (rdw || "Wij vullen merk en bouwjaar dan voor u in.")}</p>
+              <p id="a-rdw" aria-live="polite" className={`mt-1 text-base ${fout.kenteken ? "font-semibold text-fout" : "text-zacht"}`}>{fout.kenteken ?? (rdw || "Wij vullen merk en bouwjaar voor u in.")}</p>
             </div>
             <div className="grid grid-cols-[1fr_7rem] gap-3">
               {inp("merk", "Merk en model", { ph: caravan ? "Knaus Sport 450" : "Hymer B 544" })}
