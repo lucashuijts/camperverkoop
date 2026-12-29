@@ -32,15 +32,20 @@ export function Logo({ licht = false }: { licht?: boolean }) {
 export function Kop({ pad }: { pad: string }) {
   return (
     <header className="relative z-20 bg-white">
-      <div className="kader flex h-16 items-center justify-between gap-4">
+      <div className="kader flex h-16 items-center justify-between gap-2 md:gap-6 xl:h-24">
         <Logo />
+        <div className="ml-auto hidden flex-col items-end gap-2 md:flex">
+        <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 font-semibold text-blauw underline decoration-lijn underline-offset-4 hover:decoration-blauw">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><rect x="2.5" y="5" width="19" height="14" rx="1.5" /><path d="m3 6.5 9 7 9-7" /></svg>{EMAIL}
+        </a>
         <nav aria-label="Hoofdmenu" className="hidden items-center gap-6 whitespace-nowrap xl:flex">
           {MENU.map(([naar, naam]) => <a key={naar} href={naar} aria-current={pad === naar ? "page" : undefined} className="border-b-3 border-transparent pt-1 font-semibold text-blauw hover:border-lijn aria-[current=page]:border-geel">{naam}</a>)}
-        </nav>
-        <button type="button" className="min-h-11 rounded-md border-2 border-blauw px-4 font-kop font-bold text-blauw xl:hidden" aria-expanded={false} aria-controls="mobielmenu">Menu</button>
+        </nav></div>
+        <button type="button" className="min-h-11 rounded-md border-2 border-blauw px-3 font-kop font-bold text-blauw sm:px-4 xl:hidden" aria-expanded={false} aria-controls="mobielmenu">Menu</button>
       </div>
       <nav id="mobielmenu" aria-label="Menu" className="absolute inset-x-0 top-16 hidden border-b-4 border-geel bg-white shadow-lg xl:hidden">
-        <ul className="kader pb-4">{[...MENU, ["/contact", "Contact"] as [string, string]].map(([naar, naam]) => <li key={naar} className="border-t border-lijn"><a href={naar} className="block py-3 text-lg font-semibold text-blauw">{naam}</a></li>)}</ul>
+        <ul className="kader pb-4">{[...MENU, ["/contact", "Contact"] as [string, string]].map(([naar, naam]) => <li key={naar} className="border-t border-lijn"><a href={naar} className="block py-3 text-lg font-semibold text-blauw">{naam}</a></li>)}
+          <li className="border-t border-lijn md:hidden"><a href={`mailto:${EMAIL}`} className="block py-3 text-lg font-semibold text-blauw underline underline-offset-4">{EMAIL}</a></li></ul>
       </nav>
       <div className="strepen" aria-hidden />
     </header>
