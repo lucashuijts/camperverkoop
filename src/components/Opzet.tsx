@@ -7,11 +7,25 @@ const MENU: [string, string][] = [
   ["/hoe-werkt-het", "Hoe werkt het?"], ["/voor-bedrijven", "Voor bedrijven"], ["/blog", "Blog"],
 ];
 
+// De camper uit het oorspronkelijke logo, opnieuw getekend. De kleur volgt de tekst.
+const LogoCamper = () => (
+  <svg viewBox="0 23 341 179" className="h-12 w-auto shrink-0" aria-hidden>
+    <g fill="currentColor">
+      <path d="M60 25H139L191 40H337a3 3 0 0 1 3 3V174a3 3 0 0 1-3 3H257.5V172a23 24.5 0 0 0-46 0V177H69.5V172a23 24.5 0 0 0-46 0V178H12C5 178 2 172 1.5 162L0 157H2C2 144 4 134 10 129C17 122 26 116 34.5 110.5V100Q35 97 39.5 97V105L61.5 75H65.5V70Q45 69 28 65.5C22 63.5 21 59 22 54.5C27 40 40 26 60 25Z" />
+      <circle cx="46" cy="172.5" r="20" /><circle cx="235" cy="171.5" r="19.5" /><ellipse cx="169.5" cy="195" rx="169" ry="6" />
+    </g>
+    <g fill="#ffc917">
+      <rect x="64" y="34.5" width="38" height="22.5" rx="1.5" /><path d="M63 80H67L55 115H39.5ZM71.5 79H92.5A2 2 0 0 1 94.5 81V113A2 2 0 0 1 92.5 115H59.5Z" />
+      <path d="M154.5 79H174.5A1.5 1.5 0 0 1 176 80.5V167A1.5 1.5 0 0 1 174.5 168.5H154.5A1.5 1.5 0 0 1 153 167V80.5A1.5 1.5 0 0 1 154.5 79ZM167.5 117.5V129H172V117.5Z" fillRule="evenodd" />
+      <rect x="189" y="72" width="31" height="28.5" rx="1.5" /><rect x="249.5" y="72" width="59.5" height="35" rx="1.5" />
+    </g>
+  </svg>
+);
+
 export function Logo({ licht = false }: { licht?: boolean }) {
   return (
-    <a href="/" className={`flex items-center gap-2.5 font-kop text-xl font-extrabold tracking-tight ${licht ? "text-white" : "text-blauw"}`}>
-      <img src="/favicon.svg" alt="" width={36} height={36} className={licht ? "rounded-md ring-1 ring-white/40" : ""} />
-      <span className="pt-1">{MERK}</span>
+    <a href="/" aria-label={MERK} className={`flex items-center gap-2.5 font-kop text-[1.4375rem] leading-none font-extrabold tracking-tight ${licht ? "text-white" : "text-blauw"}`}>
+      <LogoCamper /><span className="pt-1" aria-hidden>Camper<br />verkoop.nl</span>
     </a>
   );
 }
