@@ -39,7 +39,7 @@ function Home() {
       </section>
 
       <section aria-labelledby="types" className="border-b border-lijn bg-nevel pt-14">
-        <div className="kader"><h2 id="types" className="text-3xl">Welke heeft u?</h2><p className="mt-2 max-w-2xl">Kies uw type en lees waar kopers op letten.</p></div>
+        <div className="kader"><h2 id="types" className="text-3xl">Onze partners kopen deze campers en caravans</h2><p className="mt-2 max-w-2xl">Kies uw type en meld hem gratis aan.</p></div>
         <ul className="mx-auto mt-6 flex max-w-[88rem] snap-x overflow-x-auto px-5 lg:justify-center">
           {RIJ.map(([t, naam, naar]) => (
             <li key={t} className="w-60 shrink-0 snap-start lg:w-auto lg:min-w-0 lg:flex-1"><a href={naar} className="group block"><Voertuig type={t} className="block w-full" />
@@ -77,9 +77,9 @@ function Home() {
         <div className="border-t-4 border-geel pt-5"><h2 className="text-2xl">Benieuwd wat hij waard is?</h2><p className="mt-3">Een bod van een bedrijf zegt meer dan een schatting. Lees waar een inkoper op let en vraag daarna gratis een bod aan.</p><p className="mt-3"><a className="underline" href="/wat-is-mijn-camper-waard">Wat is mijn camper waard?</a></p></div>
       </section>
 
-      <section className="kader pt-16"><h2 className="text-3xl">Verkopen per merk</h2>
+      <section className="kader pt-16"><h2 className="text-3xl">Deze merken kunt u aanmelden</h2>
         <ul className="mt-5 flex flex-wrap gap-3">{groep("merk").map((m) => <li key={m.slug}><a href={`/${m.slug}`} className="inline-flex min-h-12 items-center rounded-md border-2 border-blauw px-5 font-kop font-bold text-blauw hover:bg-lucht">{m.menu}</a></li>)}</ul>
-        <p className="mt-4">Staat uw merk er niet bij? U kunt elk merk aanmelden.</p></section>
+        <p className="mt-5 max-w-3xl">Ook campers en caravans van Bavaria, Benimar, Carado, Challenger, Chausson, Concorde, Eriba, Fendt, Fiat, Ford, Frankia, Kip, Laika, LMC, McLouis, Mercedes, Niesmann+Bischoff, Pilote, Pössl, Rapido, Rimor, Roller Team, Sunlight, Tabbert, Weinsberg en Westfalia meldt u hier aan. Staat uw merk er niet bij? U kunt elk merk aanmelden.</p></section>
 
       <section className="kader pt-16"><h2 className="text-3xl">Veelgestelde vragen</h2>
         <div className="mt-5 max-w-3xl">{FAQ.map((f) => <details key={f.q} className="border-t border-lijn py-4"><summary className="cursor-pointer font-kop text-lg font-bold text-blauw">{f.q}</summary><p className="mt-2">{f.a}</p></details>)}</div></section>

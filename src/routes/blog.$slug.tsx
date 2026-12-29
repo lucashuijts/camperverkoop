@@ -22,7 +22,7 @@ function Artikel() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="kader grid gap-12 pt-10 lg:grid-cols-[minmax(0,1fr)_27rem] lg:pt-14">
         <article><a href="/blog" className="underline">Alle artikelen</a>
-          <h1 className="mt-4 max-w-2xl text-4xl">{b.titel}</h1><p className="mt-3 text-sm text-zacht">{b.minuten} minuten lezen</p>
+          <h1 className="mt-4 max-w-2xl text-4xl">{b.titel}</h1><p className="mt-3 text-base text-zacht">{b.minuten} minuten lezen</p>
           <div className="tekst mt-8" dangerouslySetInnerHTML={{ __html: b.html }} />
           {meer.length > 0 && <div className="mt-14 max-w-2xl border-t-4 border-geel pt-6"><h2 className="text-xl">Lees ook</h2>
             <ul className="mt-3 space-y-2">{meer.map((m) => <li key={m.slug}><a className="underline" href={`/blog/${m.slug}`}>{m.titel}</a></li>)}</ul></div>}

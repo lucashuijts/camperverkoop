@@ -6,7 +6,7 @@ intro: Hier leest u welke gegevens we van u gebruiken, waarom we dat doen en wat
 groep: info
 formulier: geen
 ---
-Laatst aangepast op 27 december 2026.
+Laatst aangepast op 29 december 2026.
 
 ## Wie is verantwoordelijk?
 
@@ -20,7 +20,7 @@ Wilgenhuys B.V., Amstelveenseweg 108-3, 1075 XJ Amsterdam, KVK 96829931. Vragen 
 
 ## Waarom, en op welke grond?
 
-We gebruiken uw aanvraag om bedrijven te zoeken die uw camper of caravan mogelijk willen kopen. Daarvoor delen we uw aanvraag met maximaal drie camper- of caravanbedrijven. Zij mogen u over deze aanvraag bellen of mailen. Dat is nodig om uit te voeren wat u ons vraagt, volgens onze [algemene voorwaarden](/algemene-voorwaarden). Wilt u dat we stoppen, mail ons dan. We sturen uw aanvraag daarna niet verder door.
+We gebruiken uw aanvraag om bedrijven te zoeken die uw camper of caravan mogelijk willen kopen. Daarvoor delen we uw aanvraag, met uw contactgegevens en foto's, met maximaal drie camper- of caravanbedrijven. Zij mogen u over deze aanvraag bellen of mailen. Dat is nodig om uit te voeren wat u ons vraagt, volgens onze [algemene voorwaarden](/algemene-voorwaarden). Wilt u dat we stoppen, mail ons dan. We sturen uw aanvraag daarna niet verder door.
 
 Berichten en bedrijfsgegevens gebruiken we om te reageren en afspraken uit te voeren. Dat doen we op basis van ons gerechtvaardigd belang of een overeenkomst.
 

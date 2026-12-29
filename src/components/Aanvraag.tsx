@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { EMAIL, PROVINCIES, verstuurFormulier } from "@/lib/site";
+import { PROVINCIES, verstuurFormulier } from "@/lib/site";
 import { metStreepjes, schoon, zoekKenteken } from "@/lib/kenteken";
 
 // Aanvraagformulier in drie stappen met een bedankstap. De bedankstap
@@ -34,8 +34,8 @@ function Rij({ id, label, fout, hulp, children }: { id: string; label: string; f
     <div className="min-w-0">
       <label htmlFor={id} className="mb-1 block font-semibold text-blauw">{label}</label>
       {children}
-      {hulp && !fout && <p id={`${id}-hulp`} className="mt-1 text-sm text-zacht">{hulp}</p>}
-      {fout && <p id={`${id}-fout`} role="alert" className="mt-1 text-sm font-semibold text-fout">{fout}</p>}
+      {hulp && !fout && <p id={`${id}-hulp`} className="mt-1 text-base text-zacht">{hulp}</p>}
+      {fout && <p id={`${id}-fout`} role="alert" className="mt-1 text-base font-semibold text-fout">{fout}</p>}
     </div>
   );
 }
@@ -158,13 +158,13 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
             <li>Maximaal drie bedrijven krijgen uw gegevens. Is er interesse, dan bellen of mailen zij u zelf.</li>
             <li>U beslist of u op een bod ingaat. U zit nergens aan vast.</li>
           </ol>
-          <p className="mt-4 text-zacht">Klopt er iets niet of wilt u de aanvraag intrekken? Mail naar <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          <p className="mt-4 text-zacht">Klopt er iets niet of wilt u de aanvraag intrekken? Stuur ons een bericht via de <a className="underline" href="/contact">contactpagina</a>.</p>
         </div>
       ) : (
         <>
           <div className="flex items-baseline justify-between gap-3">
             <h2 data-stapkop tabIndex={-1} className="text-xl outline-none">{stap === 0 ? "Wat wilt u verkopen?" : STAPPEN[stap]}</h2>
-            <span className="shrink-0 text-sm text-zacht">Stap {stap + 1} van 3</span>
+            <span className="shrink-0 text-base text-zacht">Stap {stap + 1} van 3</span>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-1" aria-hidden>{STAPPEN.map((s, i) => <span key={s} className={`h-1.5 ${i <= stap ? "bg-geel" : "bg-lucht"}`} />)}</div>
 
@@ -180,20 +180,20 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
             <div>
               <label htmlFor="a-kenteken" className="mb-1 block font-semibold text-blauw">Kenteken <span className="font-normal text-zacht">(mag leeg blijven)</span></label>
               <div className={`flex h-16 overflow-hidden rounded-md border-2 ${fout.kenteken ? "border-fout" : "border-black"} bg-geel focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-blauw-licht`}>
-                <span className="flex w-9 shrink-0 items-end justify-center bg-[#0b3c9d] pb-1.5 font-kop text-sm font-bold text-white" aria-hidden>NL</span>
+                <span className="flex w-9 shrink-0 items-end justify-center bg-[#0b3c9d] pb-1.5 font-kop text-base font-bold text-white" aria-hidden>NL</span>
                 <input id="a-kenteken" value={v.kenteken} placeholder="AB-123-C" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={9}
                   onChange={(e) => { const w = e.target.value.toUpperCase(); zet("kenteken", schoon(w).length === 6 ? metStreepjes(w) : w); }}
                   aria-invalid={!!fout.kenteken} aria-describedby="a-rdw"
                   className="w-full min-w-0 bg-transparent px-2 pt-1 text-center font-kop text-3xl font-extrabold tracking-wide text-black outline-none placeholder:text-black/35" />
               </div>
-              <p id="a-rdw" aria-live="polite" className={`mt-1 text-sm ${fout.kenteken ? "font-semibold text-fout" : "text-zacht"}`}>{fout.kenteken ?? (rdw || "Met het kenteken vullen we merk en bouwjaar voor u in.")}</p>
+              <p id="a-rdw" aria-live="polite" className={`mt-1 text-base ${fout.kenteken ? "font-semibold text-fout" : "text-zacht"}`}>{fout.kenteken ?? (rdw || "Met het kenteken vullen we merk en bouwjaar voor u in.")}</p>
             </div>
             <div className="grid grid-cols-[1fr_7rem] gap-3">
               {inp("merk", "Merk en model", { ph: caravan ? "Bijv. Knaus Sport 450" : "Bijv. Hymer B 544" })}
               {inp("bouwjaar", "Bouwjaar", { ph: "2014", mode: "numeric" })}
             </div>
             {!caravan && /^(fiat|ford|peugeot|citro|renault|mercedes|volkswagen|iveco|man)/i.test(v.merk) && (
-              <p className="text-sm text-zacht">Staat hier alleen het merk van het onderstel? Zet dan het campermerk erbij, bijvoorbeeld Dethleffs.</p>
+              <p className="text-base text-zacht">Staat hier alleen het merk van het onderstel? Zet dan het campermerk erbij, bijvoorbeeld Dethleffs.</p>
             )}
           </div>
 
@@ -207,15 +207,15 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
               {!caravan && inp("km", "Kilometerstand", { ph: "Bijv. 95.000", mode: "numeric" })}
               {inp("prijs", "Richtprijs in euro", { ph: "Bijv. 25.000", mode: "numeric" })}
             </div>
-            <p className="text-sm text-zacht">Een richtprijs is niet verplicht. Het helpt een bedrijf wel om te zien of uw verwachting past.</p>
+            <p className="text-base text-zacht">Een richtprijs is niet verplicht. Het helpt een bedrijf wel om te zien of uw verwachting past.</p>
             <Rij id="a-opmerking" label="Bijzonderheden">
               <textarea id="a-opmerking" rows={3} className="veld" value={v.opmerking} onChange={(e) => zet("opmerking", e.target.value)} placeholder="Bijv. indeling, onderhoud, schade of opties" />
             </Rij>
             <div>
-              <span className="mb-1 block font-semibold text-blauw">Foto's</span>
+              <span className="mb-1 block font-semibold text-blauw">Foto's <span className="font-normal text-zacht">(mag u overslaan)</span></span>
               {fotos.length > 0 && <ul className="mb-2 space-y-1">{fotos.map((f, i) => (
-                <li key={f.name + i} className="flex items-center gap-2 rounded bg-nevel px-3 py-1 text-sm"><span className="min-w-0 flex-1 truncate">{f.name}</span>
-                  <button type="button" className="min-h-8 px-2 font-semibold underline" onClick={() => { setFotos((p) => p.filter((_, j) => j !== i)); wis("fotos"); }} aria-label={`${f.name} verwijderen`}>Verwijder</button></li>
+                <li key={f.name + i} className="flex items-center gap-2 rounded bg-nevel px-3 py-1 text-base"><span className="min-w-0 flex-1 truncate">{f.name}</span>
+                  <button type="button" className="min-h-11 px-2 font-semibold underline" onClick={() => { setFotos((p) => p.filter((_, j) => j !== i)); wis("fotos"); }} aria-label={`${f.name} verwijderen`}>Verwijder</button></li>
               ))}</ul>}
               <label className="flex min-h-12 cursor-pointer items-center justify-center rounded-md border-2 border-dashed border-lijn px-3 text-center font-semibold text-blauw hover:border-blauw has-focus-visible:border-blauw">
                 {fotos.length ? "Nog een foto toevoegen" : "Foto's kiezen, maximaal 8"}
@@ -224,7 +224,7 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
                   setFotos((p) => [...p, ...nieuw].slice(0, 8)); wis("fotos");
                 }} onClick={(e) => { e.currentTarget.value = ""; }} />
               </label>
-              {fout.fotos && <p role="alert" className="mt-1 text-sm font-semibold text-fout">{fout.fotos}</p>}
+              {fout.fotos && <p role="alert" className="mt-1 text-base font-semibold text-fout">{fout.fotos}</p>}
             </div>
           </div>
 
@@ -242,10 +242,10 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
             </div>
             <div>
               <div className="flex items-start gap-3 py-1">
-                <input id="a-delen" type="checkbox" checked={delen} onChange={(e) => { setDelen(e.target.checked); wis("delen"); }} className="mt-1 size-5 shrink-0 accent-blauw" aria-invalid={!!fout.delen} />
+                <input id="a-delen" type="checkbox" checked={delen} onChange={(e) => { setDelen(e.target.checked); wis("delen"); }} className="mt-0.5 size-7 shrink-0 accent-blauw" aria-invalid={!!fout.delen} />
                 <label htmlFor="a-delen" className="leading-snug">Ik ga akkoord met de <a href="/algemene-voorwaarden" target="_blank" className="underline">algemene voorwaarden</a> en de <a href="/privacyverklaring" target="_blank" className="underline">privacyverklaring</a>.</label>
               </div>
-              {fout.delen && <p role="alert" className="mt-1 text-sm font-semibold text-fout">{fout.delen}</p>}
+              {fout.delen && <p role="alert" className="mt-1 text-base font-semibold text-fout">{fout.delen}</p>}
             </div>
           </div>
 
@@ -253,8 +253,8 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
             {stap > 0 && <button type="button" onClick={() => ga(stap - 1)} className="min-h-12 rounded-md border-2 border-blauw px-4 font-kop font-bold text-blauw hover:bg-nevel">Terug</button>}
             <button type="submit" disabled={bezig} className="knop flex-1 text-lg">{stap < 2 ? "Volgende" : bezig ? "Bezig met versturen" : "Aanvraag versturen"}</button>
           </div>
-          {mislukt && <p role="alert" className="mt-3 font-semibold text-fout">Versturen is niet gelukt. Uw gegevens staan er nog. Probeer het zo nog een keer, of mail ons op <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
-          <p className="mt-3 text-center text-sm text-zacht">Gratis en zonder verplichting</p>
+          {mislukt && <p role="alert" className="mt-3 font-semibold text-fout">Versturen is niet gelukt. Uw gegevens staan er nog. Probeer het over een paar minuten nog een keer.</p>}
+          <p className="mt-3 text-center text-base text-zacht">Gratis en zonder verplichting</p>
         </>
       )}
     </form>

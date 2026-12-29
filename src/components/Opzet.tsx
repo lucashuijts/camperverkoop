@@ -51,7 +51,7 @@ export function Onderkant() {
           {kolom("Types en merken", g("type", "merk"))}
           {kolom("Informatie", [...g("info"), ["/blog", "Blog"]])}
         </div>
-        <div className="kader"><p className="border-t border-white/20 pt-6 text-sm">{MERK} is een dienst van {BEDRIJF}, {ADRES}. KVK {KVK}.</p></div>
+        <div className="kader"><p className="border-t border-white/20 pt-6 text-base">{MERK} is een dienst van {BEDRIJF}, {ADRES}. KVK {KVK}.</p></div>
       </div>
     </footer>
   );
