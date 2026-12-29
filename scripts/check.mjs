@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 const UIT = "dist/client";
 const alle = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? alle(p) : [p]; });
 const fout = [], titels = new Map();
-const paginas = alle(UIT).filter((f) => f.endsWith(".html"));
+const paginas = alle(UIT).filter((f) => f.endsWith(".html") && !f.endsWith("formulieren.html"));
 for (const f of paginas) {
   const h = readFileSync(f, "utf8"), naam = "/" + relative(UIT, f);
   const titel = h.match(/<title>(.*?)<\/title>/)?.[1] ?? "", oms = h.match(/name="description" content="(.*?)"/)?.[1] ?? "";

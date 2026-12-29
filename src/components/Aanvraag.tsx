@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { FORM_ADRES, PROVINCIES, EMAIL } from "@/lib/site";
+import { EMAIL, PROVINCIES, verstuurFormulier } from "@/lib/site";
 import { metStreepjes, schoon, zoekKenteken } from "@/lib/kenteken";
 
-// Aanvraagformulier in drie stappen met een bedankstap. De aanvraag gaat via een
-// verborgen frame naar FormSubmit, dat hem met foto's als mail doorstuurt.
-const MAX_BYTES = 9.5 * 1024 * 1024;
+// Aanvraagformulier in drie stappen met een bedankstap. De bedankstap
+// verschijnt pas als Netlify de aanvraag heeft ontvangen.
+const MAX_BYTES = 7.5 * 1024 * 1024;
 const LEEG = {
   soort: "Camper", kenteken: "", merk: "", bouwjaar: "", km: "", staat: "", prijs: "", opmerking: "",
   naam: "", telefoon: "", email: "", plaats: "", provincie: "",
@@ -48,7 +48,8 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
   const [fout, setFout] = useState<Fouten>({});
   const [rdw, setRdw] = useState("");
   const [bezig, setBezig] = useState(false);
-  const verzonden = useRef(false);
+  const [mislukt, setMislukt] = useState(false);
+  const valstrik = useRef<HTMLInputElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const auto = useRef({ merk: "", bouwjaar: "" });
   const caravan = v.soort === "Caravan";
@@ -115,24 +116,18 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
     });
   }
 
-  function verstuur(e: FormEvent<HTMLFormElement>) {
-    if (verzonden.current) { e.preventDefault(); return; }
+  async function verstuur(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (bezig) return;
     const f = controleer(stap);
-    if (Object.keys(f).length) { e.preventDefault(); naarFout(f); return; }
-    if (stap < 2) { e.preventDefault(); ga(stap + 1); return; }
-    const el = e.currentTarget;
+    if (Object.keys(f).length) { naarFout(f); return; }
+    if (stap < 2) { ga(stap + 1); return; }
+    setBezig(true); setMislukt(false);
     try {
-      fotos.forEach((foto, i) => {
-        const dt = new DataTransfer(); dt.items.add(foto);
-        const inp = document.createElement("input");
-        inp.type = "file"; inp.name = `Foto ${i + 1}`; inp.hidden = true; inp.files = dt.files;
-        el.appendChild(inp);
-      });
-    } catch { /* oudere browser: de aanvraag gaat zonder foto's mee */ }
-    verzonden.current = true;
-    setBezig(true);
-    // Eerst het formulier laten versturen, daarna pas het scherm wisselen.
-    setTimeout(() => ga(3), 0);
+      await verstuurFormulier("aanvraag", velden(), fotos);
+      ga(3);
+    } catch { setMislukt(true); }
+    setBezig(false);
   }
 
   const inp = (k: keyof Velden, label: string, o: { type?: string; ph?: string; ac?: string; mode?: "numeric" | "tel" | "email"; hulp?: string } = {}) => (
@@ -142,25 +137,22 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
     </Rij>
   );
 
-  const post: [string, string][] = [
-    ["_subject", `Aanvraag ${v.soort.toLowerCase()}: ${v.merk} uit ${v.bouwjaar}, ${v.provincie}`], ["_template", "table"], ["_captcha", "false"],
-    ["Soort", v.soort], ["Kenteken", metStreepjes(v.kenteken) || "niet ingevuld"], ["Merk en model", v.merk], ["Bouwjaar", v.bouwjaar],
-    ["Groep", oud ? "Voor 2012" : "Vanaf 2012"], ["Kilometerstand", caravan ? "n.v.t." : v.km || "niet ingevuld"], ["Staat", v.staat],
-    ["Richtprijs", v.prijs || "niet ingevuld"], ["Opmerking", v.opmerking || "geen"], ["Naam", v.naam], ["Telefoon", v.telefoon], ["email", v.email],
-    ["Plaats", v.plaats], ["Provincie", v.provincie], ["Akkoord met voorwaarden en privacyverklaring", delen ? "Ja" : "Nee"],
-  ];
+  const velden = (): Record<string, string> => ({
+    subject: `Aanvraag ${v.soort.toLowerCase()}: ${v.merk} uit ${v.bouwjaar}, ${v.provincie}`,
+    soort: v.soort, kenteken: metStreepjes(v.kenteken) || "niet ingevuld", merk: v.merk, bouwjaar: v.bouwjaar,
+    groep: oud ? "Voor 2012" : "Vanaf 2012", kilometerstand: caravan ? "n.v.t." : v.km || "niet ingevuld", staat: v.staat,
+    richtprijs: v.prijs || "niet ingevuld", opmerking: v.opmerking || "geen", naam: v.naam, telefoon: v.telefoon, email: v.email.trim(),
+    plaats: v.plaats, provincie: v.provincie, akkoord: delen ? "Ja" : "Nee", website: valstrik.current?.value ?? "",
+  });
 
   return (
-    <form ref={form} id="aanvraag" onSubmit={verstuur} action={FORM_ADRES} method="POST" encType="multipart/form-data" target="verzendframe" noValidate
+    <form ref={form} id="aanvraag" onSubmit={verstuur} noValidate
       className="w-full scroll-mt-20 rounded-lg border-2 border-blauw bg-white p-5 sm:p-6">
-      {post.map(([n, w]) => <input key={n} type="hidden" name={n} value={w} />)}
-      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-      <iframe name="verzendframe" title="Verzending" className="hidden" onLoad={() => { if (verzonden.current) setBezig(false); }} />
+      <input ref={valstrik} type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       {stap === 3 ? (
         <div aria-live="polite">
           <h2 data-stapkop tabIndex={-1} className="text-2xl outline-none">Bedankt, uw aanvraag is verstuurd</h2>
-          {bezig && <p className="mt-3 rounded bg-lucht p-3">Uw gegevens worden nog verzonden. Laat deze pagina even open.</p>}
           <ol className="mt-4 list-decimal space-y-2 pl-5">
             <li>We lezen uw aanvraag na en zoeken bedrijven die {caravan ? "zo'n caravan" : "zo'n camper"} inkopen.</li>
             <li>Maximaal drie bedrijven krijgen uw gegevens. Is er interesse, dan bellen of mailen zij u zelf.</li>
@@ -259,8 +251,9 @@ export function Aanvraag({ soort = "Camper" }: { soort?: string }) {
 
           <div className="mt-5 flex gap-2">
             {stap > 0 && <button type="button" onClick={() => ga(stap - 1)} className="min-h-12 rounded-md border-2 border-blauw px-4 font-kop font-bold text-blauw hover:bg-nevel">Terug</button>}
-            <button type="submit" className="knop flex-1 text-lg">{stap === 2 ? "Aanvraag versturen" : "Volgende"}</button>
+            <button type="submit" disabled={bezig} className="knop flex-1 text-lg">{stap < 2 ? "Volgende" : bezig ? "Bezig met versturen" : "Aanvraag versturen"}</button>
           </div>
+          {mislukt && <p role="alert" className="mt-3 font-semibold text-fout">Versturen is niet gelukt. Uw gegevens staan er nog. Probeer het zo nog een keer, of mail ons op <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
           <p className="mt-3 text-center text-sm text-zacht">Gratis en zonder verplichting</p>
         </>
       )}

@@ -27,7 +27,7 @@ Zet `public/fotos/<naam>.webp` (1280 breed) en `<naam>-klein.webp` (640 breed) n
 1. Netlify, Add new site, Import an existing project, kies de GitHub-repository `camperverkoop`. De instellingen staan al in `netlify.toml`.
 2. Voeg bij Domain management camperverkoop.nl toe en maak dat het hoofddomein. Netlify toont welke DNS-regels nodig zijn. Zet die bij Mijndomein. De nameservers blijven bij Mijndomein.
 3. Het mailadres staat op één plek, bij `EMAIL` in `src/lib/site.ts`. In de teksten staat `{{EMAIL}}`.
-4. Doe een testaanvraag. FormSubmit mailt dan een activatielink. Pas na het aanklikken komen aanvragen binnen. Vul daarna de code van FormSubmit in bij `FORM_DOEL` in `src/lib/site.ts`.
+4. Zet in Netlify bij Forms de form detection aan en publiceer daarna opnieuw. Voeg een e-mailmelding toe naar verkoopleads@gmail.com. Doe dan een testaanvraag. De formulieren en velden staan in `public/formulieren.html`. Een nieuw veld moet daar ook bij.
 5. Voeg de site toe aan Google Search Console en dien `sitemap.xml` in.
 
 Elke publicatie kost Netlify-credits. Bundel wijzigingen dus zo veel mogelijk.

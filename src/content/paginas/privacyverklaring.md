@@ -27,8 +27,7 @@ Berichten en bedrijfsgegevens gebruiken we om te reageren en afspraken uit te vo
 ## Met wie delen we gegevens?
 
 - **Camper- en caravanbedrijven.** Maximaal drie per aanvraag. Zij mogen de gegevens alleen gebruiken voor deze mogelijke aankoop en zijn zelf verantwoordelijk voor hun gebruik ervan. U kunt bij ons opvragen welke bedrijven het zijn.
-- **FormSubmit.** Deze dienst zet het formulier om in een e-mail aan ons.
-- **Netlify.** Voor het tonen en beveiligen van de site.
+- **Netlify.** Voor het tonen en beveiligen van de site, en voor het ontvangen en bewaren van formulieren en foto's.
 - **Mijndomein.** Voor het domein en de e-mail.
 - **Google.** Voor onze mailbox.
 

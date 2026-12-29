@@ -1,11 +1,16 @@
 export const MERK = "Camperverkoop.nl";
 export const SITE_URL = "https://camperverkoop.nl";
 export const EMAIL = "info@camperverkoop.nl";
-// Aanvragen komen via FormSubmit als mail binnen op dit adres. Na de activatie geeft
-// FormSubmit een code die het mailadres vervangt. Vul die hier in tegen spam.
-export const FORM_DOEL = "verkoopleads@gmail.com";
-export const FORM_ADRES = `https://formsubmit.co/${FORM_DOEL}`;
-export const FORM_AJAX = `https://formsubmit.co/ajax/${FORM_DOEL}`;
+// Formulieren gaan naar Netlify Forms. Netlify bewaart elke inzending en stuurt een mail
+// naar het adres dat in Netlify bij de meldingen staat. De velden staan in public/formulieren.html.
+export async function verstuurFormulier(naam: string, velden: Record<string, string>, fotos: File[] = []) {
+  const data = new FormData();
+  data.append("form-name", naam);
+  for (const [k, w] of Object.entries(velden)) data.append(k, w);
+  fotos.forEach((f, i) => data.append(`foto-${i + 1}`, f));
+  const r = await fetch("/formulieren.html", { method: "POST", body: data });
+  if (!r.ok) throw new Error(`Versturen mislukt (${r.status})`);
+}
 export const BEDRIJF = "Wilgenhuys B.V.";
 export const KVK = "96829931";
 export const ADRES = "Amstelveenseweg 108-3, 1075 XJ Amsterdam";
