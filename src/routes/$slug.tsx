@@ -30,6 +30,7 @@ function Pagina() {
           {p.foto ? <img src={`/fotos/${p.foto}.webp`} srcSet={`/fotos/${p.foto}-klein.webp 640w, /fotos/${p.foto}.webp 1280w`} sizes="(min-width: 1024px) 42rem, 100vw" alt={p.fototekst ?? ""} width={1280} height={853} loading="lazy" className="mb-10 rounded-lg" />
             : isType(p.beeld) && <div className="mb-10 max-w-2xl"><Voertuig type={p.beeld} className="mx-auto block w-4/5" /><div className="strepen" aria-hidden /></div>}
           <div className="tekst" dangerouslySetInnerHTML={{ __html: p.html }} />
+          {dienst && <div className="mt-12 rounded-lg bg-lucht p-6"><h2 className="text-2xl">Klaar om te verkopen?</h2><p className="mt-2">Eén aanvraag, maximaal drie erkende bedrijven. Gratis en zonder verplichting.</p><p className="mt-5"><a href="#aanvraag" className="knop px-8 text-lg">Meld hem gratis aan</a></p></div>}
         </div>
       </div>
     </>

@@ -33,10 +33,10 @@ Het bedrijf dat aanvragen ontvangt, betaalt ons een vergoeding. U betaalt niets.
 ## Veelgestelde vragen
 
 ### Hoe snel hoor ik iets?
-We proberen uw aanvraag binnen één werkdag door te sturen. Daarna hangt het van de bedrijven af. In het voorjaar kan het drukker zijn.
+We proberen uw aanvraag binnen één werkdag door te sturen. Heeft een bedrijf interesse, dan neemt het rechtstreeks contact met u op.
 
-### Wat gebeurt er als geen bedrijf interesse heeft?
-Dan komt er geen bod. U zit nergens aan vast en kunt uw camper op een andere manier verkopen.
+### Zit ik ergens aan vast?
+Nee. Aanmelden is gratis en u beslist zelf of u een bod aanneemt.
 
 ### Kan ik mijn aanvraag intrekken?
 Ja. Mail ons, dan stoppen we ermee en verwijderen we uw gegevens. Heeft een bedrijf uw aanvraag al, dan laten we dat bedrijf weten dat u stopt.

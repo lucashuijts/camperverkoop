@@ -16,7 +16,7 @@ Er zijn grofweg drie soorten bedrijven, en ze zoeken niet hetzelfde.
 | Handelaar of opkoper | Ook oudere campers, hoge kilometerstanden en campers met gebreken |
 | Verhuurder of ombouwer | Buscampers en bestelbussen met een goede basis |
 
-Een dealer die uw camper afwijst, zegt dus niet dat er geen koper is. Het kan het verkeerde bedrijf zijn. Daarom kijken wij eerst naar bouwjaar, type en staat voordat we uw aanvraag doorsturen.
+Zegt een dealer nee, dan was het misschien gewoon het verkeerde bedrijf. Daarom kijken wij eerst naar bouwjaar, type en staat voordat we uw aanvraag doorsturen.
 
 ## Hoe herkent u een betrouwbaar bedrijf?
 
@@ -25,16 +25,21 @@ Een dealer die uw camper afwijst, zegt dus niet dat er geen koper is. Het kan he
 - **Een vast adres en KVK-nummer.** Controleer of ze overeenkomen met de naam op de factuur of het inkoopcontract.
 - **Betaling per bank.** Geef de camper en de papieren pas mee als het bedrag op uw rekening staat.
 
-## Waarom ligt een inkoopprijs lager dan de vraagprijzen online?
+## Wat neemt een bedrijf u uit handen?
 
-Een bedrijf moet de camper nakijken, poetsen, soms repareren en daarna nog verkopen. Ook geeft het vaak garantie aan de volgende eigenaar. Die kosten zitten in het verschil. Vraagprijzen op advertentiesites zijn bovendien geen verkoopprijzen. Vaak gaat er nog iets af.
+- U plaatst geen advertentie en beantwoordt geen berichten.
+- U ontvangt geen onbekenden thuis en rijdt geen proefritten.
+- Kleine gebreken hoeft u meestal niet eerst te laten repareren.
+- De overschrijving en de vrijwaring regelt u direct met het bedrijf.
+
+Een vraagprijs op een advertentiesite is een wens. Een bod van een bedrijf is een bedrag waar u ja of nee tegen zegt.
 
 Meer hierover leest u op [wat is mijn camper waard](/wat-is-mijn-camper-waard).
 
 ## Veelgestelde vragen
 
 ### Mag een opkoper het bod bij de deur verlagen?
-Een bod op basis van foto's is meestal onder voorbehoud. Klopt uw omschrijving, dan is er weinig reden om het te verlagen. Bent u het niet eens met een lager bod, dan gaat de verkoop gewoon niet door.
+Een bod op basis van foto's is meestal onder voorbehoud. Klopt uw omschrijving, dan is er weinig reden om het aan te passen. U beslist altijd zelf en kunt tot het laatste moment nee zeggen.
 
 ### Kan ik mijn camper ook inruilen?
 Ja, dat kan bij veel dealers. Zet bij de bijzonderheden dat u wilt inruilen en wat u zoekt.

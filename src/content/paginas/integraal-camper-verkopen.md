@@ -30,7 +30,7 @@ Rekeningen van onderhoud aan zowel de motor als de opbouw, het rapport van de la
 ## Veelgestelde vragen
 
 ### Is een integraal lastiger te verkopen?
-Niet per se. De groep kopers is kleiner, maar zoekt gerichter. Goede foto's en complete gegevens maken het verschil.
+Kopers van een integraal zoeken gericht. Goede foto's en complete gegevens maken het verschil.
 
 ### Kan ik in consignatie verkopen?
 Sommige bedrijven bieden dat aan, juist bij duurdere campers. Zet bij de bijzonderheden dat u ervoor openstaat en vraag vooraf naar kosten en duur.

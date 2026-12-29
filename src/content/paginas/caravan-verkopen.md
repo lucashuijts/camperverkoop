@@ -9,7 +9,7 @@ soort: Caravan
 ---
 ## Voor welke caravans is dit?
 
-U kunt elke caravan aanmelden. Een jonge gezinscaravan, een lichte tourcaravan of een ouder model dat al jaren niet meer op pad is geweest. Hoe jonger en droger de caravan, hoe meer bedrijven erin geïnteresseerd zijn. Voor oudere caravans zijn er minder kopers, maar ze zijn er wel.
+U kunt elke caravan aanmelden. Een jonge gezinscaravan, een lichte tourcaravan of een ouder model dat al jaren niet meer op pad is geweest. Ook voor oudere caravans zijn er kopers.
 
 Een stacaravan of chalet valt hier niet onder. Dat is een andere markt met andere kopers.
 
@@ -39,10 +39,10 @@ Een lichtere caravan rijdt op het kenteken van de auto. Dan is er geen kentekenb
 ## Veelgestelde vragen
 
 ### Kan ik een caravan met vochtschade verkopen?
-Ja, maar het heeft veel invloed op de prijs. Geef de plek en de omvang eerlijk op. Sommige bedrijven repareren zelf en kijken daar anders naar dan een dealer.
+Ja. Geef de plek en de omvang op en voeg een foto toe. Sommige bedrijven repareren zelf en kopen ook caravans met vochtschade in. Vocht telt wel mee in de prijs.
 
 ### Moet ik mijn caravan zelf brengen?
 Dat spreekt u af met het bedrijf dat interesse heeft. Een deel van de bedrijven haalt op, soms tegen een vergoeding.
 
 ### Mijn caravan staat in het buitenland, kan dat ook?
-U kunt hem aanmelden. Zet de plaats en het land bij de bijzonderheden. Reken op minder reacties, want ophalen kost dan meer.
+U kunt hem aanmelden. Zet de plaats en het land bij de bijzonderheden. Dan kan een bedrijf meteen rekening houden met het ophalen.

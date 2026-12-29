@@ -37,7 +37,7 @@ Een camper die stilstaat, kost geld. Denk aan verzekering, belasting, stalling e
 ## Veelgestelde vragen
 
 ### Is december een slecht moment om te verkopen?
-Particulieren zoeken dan minder. Voor een aanvraag bij een bedrijf maakt het meestal weinig uit.
+Particulieren zoeken dan minder. Bedrijven kopen het hele jaar door in, dus u kunt uw camper gewoon aanmelden.
 
 ### Moet ik eerst nog een APK laten doen?
 Loopt hij bijna af, dan kan een nieuwe APK de verkoop makkelijker maken. Verwacht u dure reparaties, vraag dan eerst belangstelling aan zoals de camper nu is.

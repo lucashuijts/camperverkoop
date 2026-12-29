@@ -21,8 +21,8 @@ beeld: integraal
 1. Zoek op een advertentiesite vijf campers met hetzelfde merk, hetzelfde type en ongeveer hetzelfde bouwjaar.
 2. Laat de duurste en de goedkoopste weg.
 3. Vergelijk kilometers, staat en opties met die van uw camper.
-4. Bedenk dat dit vraagprijzen zijn. De verkoopprijs ligt vaak lager.
-5. Verkoopt u aan een bedrijf, reken dan op een lager bedrag. Het bedrijf moet de camper nog verkoopklaar maken en doorverkopen.
+4. Bedenk dat dit vraagprijzen zijn en geen bedragen die echt betaald zijn.
+5. Vraag via het formulier een bod aan. Dan weet u wat een bedrijf voor uw camper wil betalen.
 
 ## Taxatie of bod, wat is het verschil?
 
@@ -37,7 +37,7 @@ Extra's zoals zonnepanelen, een tweede accu of een satellietschotel maken een ca
 ## Veelgestelde vragen
 
 ### Kunnen jullie een prijs noemen op basis van mijn kenteken?
-Nee. Het kenteken geeft merk en bouwjaar, maar niets over vocht, onderhoud of indeling. Een bedrag zonder die gegevens zou een gok zijn.
+Het kenteken geeft merk en bouwjaar, maar niets over onderhoud of indeling. Vul daarom ook de staat in en voeg foto's toe. Dan kan een bedrijf gericht reageren.
 
 ### Moet ik een richtprijs invullen?
 Dat is niet verplicht. Het helpt een bedrijf wel om snel te zien of uw verwachting past bij wat het kan betalen.

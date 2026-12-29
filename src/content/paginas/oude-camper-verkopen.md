@@ -15,7 +15,6 @@ Een dealer geeft garantie en wil weinig verrassingen. Bij een oudere camper is d
 - Handelaren die campers zelf opknappen en doorverkopen
 - Bedrijven die ook aan klanten buiten Nederland verkopen
 - Kopers die een bepaald model of een klassieker zoeken
-- Starters met een klein budget, als u zelf verkoopt
 
 ## Wat maakt een oude camper gewild?
 
@@ -27,14 +26,14 @@ Let op het verschil tussen oud en versleten. Een camper uit 1995 die altijd binn
 
 In een aantal steden mogen oudere diesels de milieuzone niet in. Voor vakantie is dat vaak geen bezwaar, maar het maakt de groep kopers kleiner. Op de site van de gemeente ziet u welke regels gelden. De emissieklasse vindt u via het kenteken bij de RDW.
 
-## Eerlijke verwachtingen
+## Waarom aan een bedrijf verkopen?
 
-Een oudere camper verkoopt u aan een bedrijf voor minder dan de vraagprijzen die u online ziet. Heeft u de tijd en vindt u bezichtigingen geen probleem, dan kan zelf verkopen meer opleveren. Wilt u er snel en netjes vanaf, dan is een bedrijf handiger.
+Bij een oudere camper hoort vaak een lijst met kleine gebreken. Een opkoper kijkt daar met ervaring naar en rekent ze mee. U hoeft niet elk punt uit te leggen aan een rij kijkers en u hoeft niet eerst te repareren. Is de koop rond, dan gaat de camper direct van uw naam.
 
 ## Veelgestelde vragen
 
 ### Vanaf welk bouwjaar kan ik een camper aanmelden?
-Er is geen ondergrens. Wel is de kans op een reactie groter als u foto's toevoegt en eerlijk bent over de staat.
+Er is geen ondergrens. Voeg foto's toe en omschrijf de staat goed, dan kan een bedrijf snel reageren.
 
 ### Moet ik eerst nog een APK laten doen?
 Dat hoeft niet. Een geldige APK maakt verkopen wel makkelijker, omdat het bedrijf de camper dan zelf kan wegrijden.

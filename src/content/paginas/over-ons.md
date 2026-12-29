@@ -14,7 +14,7 @@ Een camper verkopen kost tijd. U maakt foto's, plaatst een advertentie, beantwoo
 
 - **We zijn duidelijk over onze rol.** We kopen zelf geen campers en doen geen bod.
 - **We houden het klein.** Maximaal drie bedrijven krijgen uw aanvraag.
-- **We beloven geen prijs.** Een bod komt van een bedrijf dat uw camper heeft beoordeeld.
+- **U houdt de regie.** U krijgt een bod van een bedrijf dat uw camper heeft beoordeeld, en u beslist.
 - **We rekenen u niets.** Het bedrijf betaalt ons een vergoeding.
 
 ## Wie zit erachter?
