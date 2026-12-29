@@ -201,7 +201,7 @@ export function AanvraagFormulier({ soort = "Camper" }: { soort?: string }) {
           </div>
 
           <div className={stap === 1 ? "mt-5 space-y-4" : "hidden"}>
-            {inp("advertentie", `${caravan ? "Caravan" : "Camper"}advertentie (hoeft niet)`, { ph: "Link naar Marktplaats", mode: "url" })}
+            {inp("advertentie", `${caravan ? "Caravan" : "Camper"}advertentie`, { ph: "Eventuele link naar Marktplaats", mode: "url" })}
             {!caravan && <div className="grid grid-cols-2 gap-3">
               {inp("km", "Kilometerstand", { ph: "95.000", mode: "numeric" })}
               <Rij id="a-versnelling" label="Versnellingsbak">
